@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhanmondi Strikers FC — Club Portal</title>
+<style>
+:root{--bg:#08131d;--panel:#102333;--panel2:#142d40;--line:#254457;--txt:#eef7fb;--muted:#9bb2c1;--green:#35d39a;--lime:#b6f36b;--red:#ff6b78;--yellow:#ffd166;--blue:#62b6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17394a 0,#08131d 42%);color:var(--txt);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#08131ddd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;gap:12px;align-items:center}.ball{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--green),#087e69);display:grid;place-items:center;font-size:25px}
+h1{font-size:20px;margin:0}header small{color:var(--muted)}button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:#06251d;font-weight:750;cursor:pointer}button.secondary{background:#203d50;color:var(--txt);border:1px solid var(--line)}button.danger{background:#542b39;color:#ffdce1}button:disabled{opacity:.4;cursor:not-allowed}
+nav{display:flex;gap:7px;flex-wrap:wrap;padding:14px clamp(12px,4vw,48px);border-bottom:1px solid var(--line)}nav button{background:transparent;color:var(--muted);border:1px solid transparent}nav button.active{background:#1a3d4c;color:var(--green);border-color:#2c665e}
+main{padding:20px clamp(12px,4vw,48px) 50px;max-width:1500px;margin:auto}.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.card,.panel{background:linear-gradient(145deg,#122a3b,#0d202e);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.metric{font-size:30px;font-weight:850;margin-top:6px}.muted{color:var(--muted)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 12px}.sectionhead h2{margin:0;font-size:18px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.site-footer{margin-top:24px;padding:16px 12px 22px;border-top:1px solid var(--line);background:#061a13;color:#9bb2c1;text-align:center}
+.footer-tools{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;max-width:760px;margin:0 auto 10px}
+.footer-tools select,.footer-tools button{min-height:42px}
+#cloudStatus{padding:9px 12px;text-align:center;font-size:13px;color:#9bb2c1;background:#0c1d29;border:1px solid #254457;border-radius:10px;max-width:760px;margin:0 auto 10px}
+#cloudStatus[data-kind='success']{color:#35d39a}
+#cloudStatus[data-kind='error']{color:#ff6b78}
+.footer-credit{font-size:13px;color:#9bb2c1;margin-top:8px}
+.footer-credit b{color:var(--green)}
+@media(max-width:520px){.footer-tools{display:grid;grid-template-columns:1fr 1fr}.footer-tools select{grid-column:1/-1;width:100%;max-width:none!important}.footer-tools button{width:100%}}
+
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px 10px;border-bottom:1px solid #244052;text-align:left;font-size:13px}th{color:#a8c3d2;font-weight:700;background:#112839}tr:hover td{background:#ffffff08}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+input,select,textarea{width:100%;background:#081923;color:var(--txt);border:1px solid #315065;border-radius:9px;padding:10px;font:inherit}label{display:block;color:#aac0cd;font-size:12px;margin:0 0 6px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.field{min-width:0}.formactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#214658;color:#a9f4db;font-size:11px}.red{color:var(--red)}.yellow{color:var(--yellow)}.green{color:var(--green)}.playerpic{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#254355}.playerrow{display:flex;align-items:center;gap:10px}.empty{text-align:center;padding:35px;color:var(--muted)}.notice{border:1px solid #3a655f;background:#102f2e;color:#b8f3dc;padding:12px;border-radius:12px;margin-bottom:15px;font-size:13px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:14px;z-index:10}.modal.open{display:flex}.modalbox{width:min(760px,100%);max-height:90vh;overflow:auto;background:#102536;border:1px solid #3c6075;border-radius:18px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h2{margin:0}.small{font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:6px 9px;font-size:11px}.tabsnote{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:600px){header{position:static}.metric{font-size:25px}nav{padding:10px}nav button{padding:8px 10px;font-size:12px}main{padding-top:12px}}
+
+/* Glassmorphism refresh: responsive desktop + mobile */
+:root{--bg:#07111f;--panel:rgba(18,34,58,.66);--panel2:rgba(28,49,78,.72);--line:rgba(148,190,220,.22);--txt:#f3f7ff;--muted:#a8bad0;--green:#58e6b2;--lime:#b9f57a;--red:#ff788d;--yellow:#ffd979;--blue:#80c8ff}
+html{scroll-behavior:smooth;background:#07111f}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% 8%,rgba(25,181,156,.22),transparent 34%),radial-gradient(ellipse at 88% 14%,rgba(79,113,218,.24),transparent 35%),radial-gradient(ellipse at 50% 100%,rgba(19,113,94,.16),transparent 42%),linear-gradient(145deg,#07111f 0%,#0a1428 52%,#07131d 100%);background-attachment:fixed;color:var(--txt)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.24;background-image:radial-gradient(rgba(255,255,255,.32) .6px,transparent .6px);background-size:24px 24px}
+header{background:rgba(7,17,31,.72);border-bottom:1px solid rgba(167,210,239,.17);box-shadow:0 12px 40px rgba(0,0,0,.18);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.brand .ball{border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 28px rgba(50,220,171,.24),inset 0 1px rgba(255,255,255,.35);background:linear-gradient(135deg,#65edc1,#167f86)}
+h1{letter-spacing:.2px}header small{letter-spacing:.2px}
+.card,.panel{background:linear-gradient(145deg,rgba(29,51,79,.78),rgba(13,28,49,.68));border:1px solid rgba(166,205,235,.2);box-shadow:0 12px 32px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:hover,.panel:hover{border-color:rgba(88,230,178,.36);box-shadow:0 16px 38px rgba(0,0,0,.27),0 0 0 1px rgba(88,230,178,.05),inset 0 1px rgba(255,255,255,.08)}
+button,.btn{background:linear-gradient(135deg,#70f0c5,#37c99f);box-shadow:0 6px 18px rgba(45,211,160,.16);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:hover,.btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 9px 22px rgba(45,211,160,.22)}
+button.secondary{background:rgba(102,137,174,.16);color:#e9f3ff;border:1px solid rgba(157,194,226,.22);box-shadow:none}
+button.danger{background:rgba(176,61,88,.2);color:#ffdce4;border:1px solid rgba(255,120,141,.22);box-shadow:none}
+nav{background:rgba(10,23,41,.48);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(167,210,239,.14)}
+nav button{border-radius:12px}nav button.active{background:linear-gradient(135deg,rgba(88,230,178,.18),rgba(87,156,255,.13));color:#8df3d0;border:1px solid rgba(88,230,178,.32);box-shadow:inset 0 1px rgba(255,255,255,.08)}
+input,select,textarea{background:rgba(5,16,31,.62);border:1px solid rgba(147,190,224,.26);box-shadow:inset 0 1px 4px rgba(0,0,0,.16)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(88,230,178,.35);border-color:rgba(88,230,178,.7)}
+th{background:rgba(23,47,71,.92);color:#c4e8f4}td{border-bottom-color:rgba(145,185,214,.15)}tr:hover td{background:rgba(255,255,255,.045)}
+.tablewrap{border-color:rgba(147,190,224,.2);background:rgba(7,18,33,.35)}
+.modal{background:rgba(1,7,16,.72);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}.modalbox{background:linear-gradient(145deg,rgba(26,47,74,.97),rgba(9,22,40,.97));border:1px solid rgba(165,209,239,.28);box-shadow:0 25px 90px rgba(0,0,0,.48)}
+.pill{background:rgba(76,208,169,.14);border:1px solid rgba(88,230,178,.2);color:#a8f5d8}
+.notice{background:rgba(23,105,91,.2);border-color:rgba(88,230,178,.26);backdrop-filter:blur(12px)}
+.playerpic{border:1px solid rgba(176,218,239,.32);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+footer{background:rgba(7,17,31,.38);backdrop-filter:blur(14px)}
+@media(max-width:760px){header{padding:14px 14px;gap:12px}header .brand{min-width:0}.brand img{max-width:54px;height:auto}h1{font-size:18px}header>div:last-child{width:100%;display:flex;gap:8px;flex-wrap:wrap}header>div:last-child button{flex:1 1 auto}nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:10px 12px;scrollbar-width:thin}nav button{flex:0 0 auto;white-space:nowrap}main{padding:14px 12px 34px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px}.card,.panel{padding:13px;border-radius:14px}.sectionhead{align-items:flex-start}.sectionhead h2{font-size:16px}.metric{font-size:24px}.formgrid{grid-template-columns:1fr}table{min-width:580px}th,td{padding:9px 8px;font-size:12px}.modal{padding:8px;align-items:flex-end}.modalbox{max-height:92dvh;border-radius:18px 18px 12px 12px;padding:15px}.actions button{padding:8px 10px}.toolbar button{flex:1 1 auto}}
+@media(max-width:380px){h1{font-size:16px}.brand .ball{width:38px;height:38px;font-size:21px}.grid{grid-template-columns:1fr 1fr}.metric{font-size:21px}nav button{font-size:11px;padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Enhanced premium glass surfaces */
+body:after{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 18% 28%,rgba(43,224,183,.16),transparent 38%),radial-gradient(ellipse at 82% 34%,rgba(91,130,255,.19),transparent 42%),radial-gradient(ellipse at 50% 88%,rgba(33,190,147,.12),transparent 40%);filter:blur(24px)}
+.card,.panel{background:linear-gradient(135deg,rgba(43,68,101,.48),rgba(10,25,47,.36));border:1px solid rgba(190,224,255,.28);box-shadow:0 18px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(105,214,220,.06);backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%)}
+.card:hover,.panel:hover{background:linear-gradient(135deg,rgba(49,88,119,.54),rgba(14,34,59,.42));border-color:rgba(105,239,203,.5);box-shadow:0 20px 48px rgba(0,0,0,.28),0 0 24px rgba(55,221,179,.08),inset 0 1px 0 rgba(255,255,255,.18)}
+.metric{text-shadow:0 2px 18px rgba(117,207,255,.18)}
+.notice{background:linear-gradient(120deg,rgba(36,132,121,.24),rgba(41,78,128,.22));border:1px solid rgba(113,226,213,.34);box-shadow:inset 0 1px rgba(255,255,255,.1),0 12px 30px rgba(0,0,0,.13)}
+.tablewrap{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.photo-upload-row{display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:14px;border:1px solid rgba(170,211,240,.22);border-radius:16px;background:rgba(6,19,36,.3)}
+.photo-placeholder{width:86px;height:86px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,rgba(89,226,186,.22),rgba(92,137,224,.2));border:1px dashed rgba(165,220,235,.4);font-size:34px}
+.playerpic{flex:0 0 42px;border:1px solid rgba(176,218,239,.42);box-shadow:0 5px 18px rgba(0,0,0,.28),0 0 14px rgba(78,220,184,.08)}
+.playerpic-empty{display:grid;place-items:center;font-size:18px;background:linear-gradient(145deg,rgba(89,226,186,.22),rgba(92,137,224,.2))}
+@media(max-width:600px){.photo-upload-row{align-items:flex-start;gap:10px}.photo-upload-row .tabsnote{font-size:11px}}
+
+
+/* Football club visual identity: stadium lights + pitch watermark */
+body{background-color:#06111e;background-image:radial-gradient(ellipse at 50% 0%,rgba(21,87,93,.28),transparent 40%),linear-gradient(90deg,rgba(3,12,22,.93),rgba(5,18,31,.70) 18%,rgba(5,18,31,.70) 82%,rgba(3,12,22,.93)),repeating-linear-gradient(0deg,transparent 0 54px,rgba(130,210,190,.025) 55px 56px),linear-gradient(145deg,#071321,#0b1e2d 55%,#071321);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.42;background:radial-gradient(ellipse at 0% 20%,rgba(108,210,255,.25),transparent 16%),radial-gradient(ellipse at 100% 20%,rgba(108,210,255,.22),transparent 16%),linear-gradient(90deg,transparent 8%,rgba(255,255,255,.035) 8.1%,transparent 8.3%,transparent 91.7%,rgba(255,255,255,.035) 91.9%,transparent 92%),repeating-linear-gradient(90deg,transparent 0 12%,rgba(70,190,140,.025) 12.1% 24%)}
+body:after{content:"";position:fixed;right:-95px;top:38%;width:260px;height:260px;border-radius:50%;pointer-events:none;z-index:0;opacity:.13;background:radial-gradient(circle at 35% 30%,#eaf7ff 0 2%,transparent 2.5%),radial-gradient(circle at 65% 30%,#eaf7ff 0 2%,transparent 2.5%),radial-gradient(circle at 50% 58%,#eaf7ff 0 3%,transparent 3.5%),repeating-conic-gradient(from 18deg,rgba(225,245,255,.9) 0deg 18deg,transparent 18deg 36deg);border:10px solid rgba(215,239,255,.7);box-shadow:0 0 0 9px rgba(255,255,255,.08),0 0 75px rgba(59,203,174,.16)}
+header,nav,main,footer{position:relative;z-index:1}
+header{z-index:5}
+main{max-width:1440px}
+.squad-mini,.season-team-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.squad-brand{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,rgba(76,222,181,.16),rgba(85,135,240,.14));border:1px solid rgba(175,222,245,.25);overflow:hidden;font-size:22px}
+.squad-brand img{width:100%;height:100%;object-fit:contain;padding:3px}
+.photo-upload-row{background:rgba(5,17,31,.48);border-color:rgba(151,204,229,.28)}
+@media(max-width:760px){body:after{width:155px;height:155px;right:-90px;top:44%;opacity:.09}body:before{opacity:.26}}
+
+
+.language-switch{min-width:112px!important;border:1px solid rgba(121,225,208,.4)!important;background:rgba(12,34,54,.72)!important;color:#e8f8ff!important;border-radius:12px!important;padding:10px 12px!important;font-weight:700}
+.photo-upload-row{border:1px solid rgba(121,225,208,.25);background:linear-gradient(120deg,rgba(21,49,72,.58),rgba(8,22,38,.52));box-shadow:inset 0 1px rgba(255,255,255,.08)}
+
+#cloudStatus[data-kind='success']{color:#35d39a}#cloudStatus[data-kind='error']{color:#ff6b78}
+/* Dhanmondi Strikers compact club-home refresh */
+:root{--club-green:#29e86c;--club-dark:#03130e;--club-panel:#071c17}
+nav#nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;padding:10px clamp(12px,3vw,38px);background:rgba(2,16,12,.88);border-bottom:1px solid rgba(41,232,108,.28);overflow:visible}
+nav#nav button{min-width:0;padding:9px 7px;border-radius:999px;background:rgba(12,35,27,.86);border:1px solid rgba(92,165,124,.26);color:#dcefe3;font-size:12px;white-space:nowrap;box-shadow:none;transform:none}
+nav#nav button.active{background:linear-gradient(135deg,#2be86d,#12a95a);color:#03190c;border-color:#83ffad;box-shadow:0 0 15px rgba(41,232,108,.28)}
+.club-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;margin:0 0 16px;padding:clamp(20px,4vw,44px);min-height:190px;border:1px solid rgba(57,232,120,.25);border-radius:18px;background:linear-gradient(105deg,rgba(2,18,12,.97),rgba(5,45,27,.86) 55%,rgba(2,17,12,.96)),repeating-linear-gradient(90deg,transparent 0 40px,rgba(80,255,140,.04) 41px 42px);box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08)}
+.club-hero:before{content:"⚽";position:absolute;right:4%;top:-30%;font-size:clamp(130px,22vw,270px);opacity:.075;transform:rotate(-18deg);z-index:-1}
+.club-hero .eyebrow{color:#9cf7b6;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.club-hero h2{font-size:clamp(28px,5vw,56px);line-height:1.02;margin:10px 0;font-weight:950;letter-spacing:-1px}
+.club-hero h2 span{color:#3bf06f}
+.club-hero p{margin:8px 0 0;color:#c2d8c9;font-size:14px}
+.club-hero .hero-mark{justify-self:end;text-align:right;font-size:clamp(22px,4vw,44px);font-weight:950;line-height:1.02;color:#f4fff6;text-shadow:0 0 25px rgba(41,232,108,.16)}
+.club-hero .hero-mark em{display:block;color:#43ef71;font-style:normal}
+.club-hero .hero-line{display:inline-block;margin-top:12px;padding:8px 13px;border-radius:999px;border:1px solid rgba(68,238,119,.32);color:#bdf8cc;font-size:12px;font-weight:800;letter-spacing:1px}
+#dashboard .notice{margin-bottom:14px}
+#dashboard .sectionhead{margin-top:16px}
+#dashboard #metrics .card{border-color:rgba(69,229,117,.2)}
+#dashboard #dashTable,#dashboard #recentMatches{margin-bottom:12px}
+footer{border-top:1px solid rgba(41,232,108,.24)!important;background:rgba(1,13,9,.7)!important}
+@media(max-width:900px){nav#nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){nav#nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:8px 10px}nav#nav button{white-space:normal;line-height:1.15;padding:9px 4px;font-size:11px;border-radius:10px}.club-hero{grid-template-columns:1fr;min-height:0;padding:22px 18px;gap:10px}.club-hero .hero-mark{justify-self:start;text-align:left;font-size:26px}.club-hero h2{font-size:34px}.club-hero p{font-size:13px}}
+@media(max-width:360px){nav#nav{grid-template-columns:repeat(3,minmax(0,1fr))}.club-hero h2{font-size:29px}}
+
+
+/* grouped navigation: compact parent menus with inline submenus */
+nav{align-items:flex-start;gap:8px}
+.nav-group{display:flex;flex-direction:column;gap:5px;min-width:0}
+.nav-group-toggle{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.nav-chevron{font-size:13px;opacity:.75}
+.nav-submenu{display:none;flex-wrap:wrap;gap:5px;padding:5px 2px 2px}
+.nav-submenu.open{display:flex}
+nav .nav-subitem{padding:7px 10px;font-size:13px;border:1px solid rgba(128,177,199,.22);background:rgba(25,55,73,.72);border-radius:9px;white-space:nowrap}
+nav .nav-subitem.active{background:var(--green);color:#06251d;border-color:var(--green)}
+@media(max-width:600px){.nav-group-toggle{padding:8px 10px;font-size:12px}.nav-submenu.open{max-width:100%}nav .nav-subitem{font-size:11px;padding:7px 8px}}
+
+.fixture-team-select{display:flex;align-items:center;gap:10px}
+.fixture-team-select .squad-brand{flex:0 0 48px}
+.fixture-team-select select{flex:1;min-width:0}
+.fixture-match-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fixture-match-line .squad-brand{width:42px;height:42px}
+.fixture-team-grid .squad-brand{width:58px;height:58px}
+
+/* Club-wide Dhanmondi Strikers wallpaper: visible behind every page/view */
+body{position:relative;isolation:isolate;background-color:#06131d;background-image:radial-gradient(ellipse at 12% 18%,rgba(28,190,100,.11),transparent 34%),radial-gradient(ellipse at 88% 70%,rgba(47,226,112,.09),transparent 32%),linear-gradient(135deg,#06131d 0%,#081b22 50%,#06131d 100%)}
+body:before{content:"DHANMONDI";position:fixed;inset:auto auto 18% -5%;font-size:clamp(48px,13vw,180px);font-weight:950;letter-spacing:.04em;white-space:nowrap;color:rgba(255,255,255,.035);transform:rotate(-12deg);pointer-events:none;z-index:-1}
+body:after{content:"STRIKERS  ⚽  STRIKERS";position:fixed;right:-8%;top:35%;font-size:clamp(28px,7vw,96px);font-weight:950;letter-spacing:.08em;white-space:nowrap;color:rgba(45,235,110,.045);transform:rotate(-12deg);pointer-events:none;z-index:-1}
+
+
+/* Dhanmondi Strikers premium green stadium skin */
+:root{
+ --club-green:#2df06d;--club-green-soft:#a9ffc2;--club-ink:#03130d;
+ --club-panel:rgba(3,25,17,.82);--club-line:rgba(45,240,109,.38)
+}
+body{
+ background-color:#03130d!important;
+ background-image:
+  radial-gradient(ellipse at 50% -8%,rgba(29,255,112,.23),transparent 42%),
+  radial-gradient(ellipse at 0% 38%,rgba(13,171,83,.15),transparent 32%),
+  radial-gradient(ellipse at 100% 55%,rgba(14,200,95,.13),transparent 35%),
+  linear-gradient(180deg,#04170f 0%,#061b13 48%,#020e09 100%)!important;
+ background-attachment:fixed!important
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.17;
+ background:
+  linear-gradient(90deg,transparent 49.8%,rgba(91,255,145,.16) 50%,transparent 50.2%),
+  linear-gradient(0deg,transparent 49.8%,rgba(91,255,145,.13) 50%,transparent 50.2%),
+  radial-gradient(ellipse at 50% 50%,transparent 0 18%,rgba(91,255,145,.12) 18.2% 18.5%,transparent 18.7%),
+  repeating-linear-gradient(0deg,transparent 0 78px,rgba(91,255,145,.055) 79px 80px);
+ background-size:100% 100%;opacity:.12
+}
+body:after{
+ content:"STRIKERS";position:fixed;right:-4%;bottom:8%;top:auto;width:auto;height:auto;
+ border:0;border-radius:0;box-shadow:none;background:none;pointer-events:none;z-index:0;
+ color:rgba(63,255,123,.035);font-size:clamp(70px,16vw,220px);font-weight:1000;
+ letter-spacing:.08em;white-space:nowrap;transform:rotate(-12deg);opacity:1
+}
+header{
+ background:rgba(2,18,11,.88)!important;border-bottom:1px solid rgba(45,240,109,.26)!important;
+ box-shadow:0 12px 38px rgba(0,0,0,.34),0 1px 0 rgba(45,240,109,.06)!important
+}
+header .ball{background:linear-gradient(145deg,#4dff8c,#087d43)!important;color:#03200f!important}
+nav#nav{background:rgba(2,16,10,.88)!important;border-bottom-color:rgba(45,240,109,.24)!important}
+nav#nav button{background:rgba(6,35,21,.9)!important;border-color:rgba(69,192,111,.25)!important;color:#d7f3df!important}
+nav#nav button.active{background:linear-gradient(135deg,#42f879,#17b954)!important;color:#03200f!important;border-color:#9dffb8!important;box-shadow:0 0 18px rgba(45,240,109,.3)!important}
+main{max-width:1480px!important}
+.card,.panel{
+ background:linear-gradient(135deg,rgba(5,42,27,.88),rgba(3,22,16,.84))!important;
+ border:1px solid rgba(61,226,116,.32)!important;border-radius:20px!important;
+ box-shadow:0 16px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.09),0 0 18px rgba(36,232,103,.045)!important;
+ backdrop-filter:blur(18px) saturate(145%)!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important
+}
+.card:hover,.panel:hover{border-color:rgba(98,255,148,.58)!important;box-shadow:0 20px 42px rgba(0,0,0,.38),0 0 22px rgba(45,240,109,.1)!important}
+#dashboard #metrics{gap:14px}
+#dashboard #metrics .metric-card{
+ min-height:118px;display:flex;align-items:center;gap:16px;padding:20px;
+ position:relative;overflow:hidden;border-radius:20px!important
+}
+#dashboard #metrics .metric-card:after{
+ content:"";position:absolute;right:-20px;bottom:-38px;width:120px;height:120px;border-radius:50%;
+ border:12px solid rgba(45,240,109,.07);box-shadow:0 0 0 10px rgba(45,240,109,.025);pointer-events:none
+}
+.metric-icon{
+ width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:17px;
+ background:linear-gradient(145deg,rgba(44,241,111,.2),rgba(14,108,62,.22));
+ border:1px solid rgba(109,255,157,.35);font-size:29px;
+ box-shadow:inset 0 1px rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.18)
+}
+.metric-copy{min-width:0;position:relative;z-index:1}
+#dashboard #metrics .muted{color:#b7d9c3;font-size:14px;font-weight:650}
+#dashboard #metrics .metric{font-size:clamp(27px,3vw,38px);line-height:1.08;color:#f4fff7;text-shadow:0 0 22px rgba(45,240,109,.16)}
+.sectionhead h2{color:#f0fff5;text-shadow:0 0 18px rgba(45,240,109,.12)}
+#dashboard .sectionhead,#table .sectionhead{
+ padding:15px 18px;margin:22px 0 13px;border:1px solid rgba(45,240,109,.32);
+ border-radius:16px;background:linear-gradient(100deg,rgba(4,43,26,.9),rgba(3,22,16,.78));
+ box-shadow:inset 0 1px rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.2)
+}
+#dashboard #dashTable,#standings{position:relative}
+.tablewrap{
+ border:1px solid rgba(61,239,119,.42)!important;border-radius:18px!important;overflow:auto;
+ background:rgba(2,18,12,.82)!important;box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 20px rgba(45,240,109,.06)!important
+}
+table{min-width:760px!important;border-spacing:0!important}
+thead th{
+ background:linear-gradient(180deg,#08783b,#064b2a)!important;color:#e6ffed!important;
+ border-bottom:1px solid rgba(106,255,157,.46)!important;font-size:13px;font-weight:850!important;
+ padding:15px 12px!important;white-space:nowrap
+}
+tbody td{padding:14px 12px!important;border-bottom:1px solid rgba(130,224,160,.14)!important;color:#eaf8ef!important}
+tbody tr:nth-child(even) td{background:rgba(28,110,61,.12)}
+tbody tr:hover td{background:rgba(45,240,109,.09)!important}
+.season-team-row{gap:12px!important}
+.season-team-row .squad-brand{
+ width:48px!important;height:48px!important;flex:0 0 48px!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#0d4d2d,#061d13)!important;border:1px solid rgba(99,255,151,.45)!important;
+ box-shadow:0 0 0 4px rgba(45,240,109,.055),0 5px 16px rgba(0,0,0,.25)!important
+}
+.season-team-row .squad-brand img{padding:4px!important}
+.rank-badge{
+ display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;
+ background:rgba(32,93,57,.38);border:1px solid rgba(148,226,174,.24);
+ color:#e5f8eb;font-size:15px;font-weight:900
+}
+.rank-badge.rank-1{background:linear-gradient(145deg,#ffe77a,#d99b16);color:#2b1c00;border-color:#fff0a5;box-shadow:0 0 18px rgba(255,204,48,.22)}
+.rank-badge.rank-2{background:linear-gradient(145deg,#e8f1f5,#8798a2);color:#17222a;border-color:#fff}
+.rank-badge.rank-3{background:linear-gradient(145deg,#ffbd77,#b96b2b);color:#351805;border-color:#ffd0a1}
+#dashboard .notice{
+ background:linear-gradient(110deg,rgba(9,88,47,.6),rgba(4,37,24,.72))!important;
+ border-color:rgba(64,236,119,.35)!important;color:#d8fbe2!important
+}
+.tabsnote{color:#b8d4c1!important;line-height:1.75}
+footer{background:rgba(1,14,8,.8)!important;border-top-color:rgba(45,240,109,.25)!important}
+@media(max-width:760px){
+ #dashboard #metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #dashboard #metrics .metric-card{min-height:100px;padding:13px;gap:10px;border-radius:16px!important}
+ .metric-icon{width:42px;height:42px;flex-basis:42px;border-radius:13px;font-size:22px}
+ #dashboard #metrics .muted{font-size:12px}
+ #dashboard #metrics .metric{font-size:26px}
+ .tablewrap{border-radius:15px!important}
+ thead th{padding:12px 9px!important;font-size:12px}
+ tbody td{padding:11px 9px!important}
+ .season-team-row .squad-brand{width:40px!important;height:40px!important;flex-basis:40px!important}
+ .rank-badge{width:30px;height:30px;border-radius:10px}
+}
+@media(max-width:380px){
+ #dashboard #metrics .metric-card{padding:10px;gap:8px}
+ .metric-icon{width:36px;height:36px;flex-basis:36px;font-size:19px}
+ #dashboard #metrics .metric{font-size:23px}
+}
+
+</style></head>
+<body>
+
+<nav id="nav"></nav><main>
+<section id="dashboard" class="view active"><div class="club-hero"><div><div class="eyebrow">DHANMONDI STRIKERS FC • CLUB PORTAL</div><h2>Dhanmondi <span>Strikers</span></h2><p>এক দল • এক স্বপ্ন • একসাথে এগিয়ে চলা</p><div class="hero-line">ONE TEAM. ONE DREAM.</div></div><div class="hero-mark">STRIKERS<em>FOREVER</em></div></div><div class="notice">ক্লাবের সিজন, ফিক্সচার, ম্যাচের ফলাফল ও পয়েন্ট টেবিল এক জায়গায় দেখুন। নিয়মিত Backup রাখুন।</div><div class="grid" id="metrics"></div><div class="sectionhead"><h2>সক্রিয় সিজনের পয়েন্ট টেবিল</h2><select id="dashSeason" style="max-width:220px" onchange="renderDashboard()"></select></div><div id="dashTable"></div><div class="sectionhead"><h2>সাম্প্রতিক ম্যাচ</h2></div><div id="recentMatches"></div></section>
+<section id="teams" class="view"><div class="sectionhead"><h2>ক্লাব পরিচিতি</h2><button onclick="teamForm()">＋ নতুন দল</button></div><div id="teamList"></div></section>
+<section id="players" class="view"><div class="sectionhead"><h2>Players</h2><button onclick="playerForm()">＋ খেলোয়াড় যোগ</button></div><div id="playerList"></div></section>
+<section id="seasons" class="view"><div class="sectionhead"><h2>সিজন ব্যবস্থাপনা</h2><button onclick="seasonForm()">＋ নতুন সিজন</button></div><div id="seasonList"></div></section>
+<section id="fixtures" class="view"><div class="sectionhead"><h2>Schedule Match</h2><select id="fixtureSeasonFilter" style="max-width:220px" onchange="renderFixtures()"></select><button onclick="fixtureForm()">＋ Schedule Match</button></div><div id="fixtureList"></div></section>
+<section id="matches" class="view"><div class="sectionhead"><h2>Results</h2></div><div class="tabsnote">Schedule করা ম্যাচের ফলাফল এখানে যোগ করুন। ফলাফল সেভ হলে সংশ্লিষ্ট Season-এর Standings স্বয়ংক্রিয়ভাবে আপডেট হবে।</div><div id="matchList"></div></section>
+<section id="table" class="view"><div class="sectionhead"><h2>পয়েন্ট টেবিল ও শৃঙ্খলা</h2><select id="tableSeason" style="max-width:220px" onchange="renderTable()"></select></div><div id="standings"></div></section>
+<section id="leaders" class="view"><div class="sectionhead"><h2>সিজন পরিসংখ্যান</h2><select id="leaderSeason" style="max-width:220px" onchange="renderLeaders()"></select></div><div id="leaderStats"></div></section>
+<section id="awards" class="view"><div class="sectionhead"><h2>সিজন অ্যাওয়ার্ডস ও রেকর্ড</h2><select id="awardSeason" style="max-width:220px" onchange="renderAwards()"></select></div><div id="awardContent"></div></section>
+
+<section id="committee" class="view"><div class="sectionhead"><h2>কমিটি ও দায়িত্ব</h2><button onclick="committeeForm()">＋ সদস্য যোগ</button></div><div class="tabsnote">প্রত্যেক সদস্যের দায়িত্ব ও মেয়াদ সংরক্ষণ করুন। মেয়াদ শেষ হলে স্বয়ংক্রিয়ভাবে “মেয়াদ শেষ” দেখাবে; অ্যাডমিন নতুন সদস্য/মেয়াদ দিয়ে আপডেট করতে পারবেন।</div><div id="committeeList"></div></section>
+<section id="admin" class="view"><div class="sectionhead"><h2>অ্যাডমিন প্যানেল</h2></div><div id="adminContent"></div></section>
+<section id="settings" class="view"><div class="sectionhead"><h2>সেটিংস ও নিয়ম</h2></div><div class="panel"><div class="formgrid"><div class="field"><label>অ্যাপ / লিগের নাম</label><input id="settingName"></div><div class="field"><label>জয় = পয়েন্ট</label><input id="winPts" type="number" min="0"></div><div class="field"><label>ড্র = পয়েন্ট (প্রতি দল)</label><input id="drawPts" type="number" min="0"></div><div class="field"><label>হার = পয়েন্ট</label><input id="lossPts" type="number" min="0"></div><div class="field"><label>হলুদ কার্ড পেনাল্টি (টাইব্রেকার)</label><input id="yellowPenalty" type="number" min="0" step=".5"></div><div class="field"><label>লাল কার্ড পেনাল্টি (টাইব্রেকার)</label><input id="redPenalty" type="number" min="0" step=".5"></div></div><p class="tabsnote">ডিফল্ট টাইব্রেক: পয়েন্ট → গোল ব্যবধান → গোল করেছে → কার্ড পেনাল্টি কম → জয়ের সংখ্যা → দলের নাম। প্রতিযোগিতার নিয়ম আলাদা হলে সেটিংস/পয়েন্ট নীতি অনুযায়ী ব্যবহার করুন।</p><div class="formactions"><button onclick="saveSettings()">সেটিংস সেভ</button><button class="secondary" onclick="resetDemo()">ডেমো ডেটা রিসেট</button></div></div></section>
+</main>
+<footer class="site-footer">
+  <div class="footer-tools">
+    <select id="languageSelect" class="language-switch" aria-label="Language" onchange="setLanguage(this.value)">
+      <option value="bn">বাংলা</option><option value="en">English</option>
+    </select>
+    <button class="secondary" onclick="exportData()">⬇ Backup</button>
+    <button class="secondary" onclick="document.getElementById('importFile').click()">⬆ Restore</button>
+    <input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)">
+  </div>
+  <div id="cloudStatus" data-kind="info">Connecting to Supabase…</div>
+  <div class="footer-credit">Made by <b>Rakibul Rakib</b></div>
+</footer>
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Form</h2><button class="secondary" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const KEY='football_manager_bn_v1';
+// Supabase public client settings. Publishable keys are intended for browser use;
+// database and storage access are enforced by RLS policies.
+const SUPABASE_URL='https://ranwnoesftffzvusmaco.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_1gJD6tfO8eweUB407G11kg_4VWCmVuK';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let cloudSession=null,cloudReady=false,cloudSaveChain=Promise.resolve();
+
+const fresh=()=>({settings:{name:'Dhanmondi Strikers FC',win:3,draw:1,loss:0,yellowPenalty:1,redPenalty:3},teams:[],players:[],seasons:[],matches:[],lineups:[],committee:[],activeSeason:null});
+let db=load();
+
+function migrateClubDefaults(){
+ db.settings=db.settings||{};delete db.settings.adminPin;
+ if(!db.settings.name||db.settings.name==='Football Manager')db.settings.name='Dhanmondi Strikers FC';
+ db.teams=db.teams||[];db.players=db.players||[];db.seasons=db.seasons||[];db.matches=db.matches||[];db.lineups=db.lineups||[];db.committee=db.committee||[];
+ let club=db.teams.find(t=>t.name==='Dhanmondi Strikers FC');
+ if(!club){club={id:id(),name:'Dhanmondi Strikers FC',short:'DSFC',manager:''};db.teams.unshift(club)}
+ const roster=[
+ ['Jeon','A','Forward'],['Sohan','A','Forward'],['Jisan','A','Forward'],['Rifat','A','Forward'],['Rabbani','A','Forward'],['Nazrul','A','Forward'],['Shuvi','A','Forward'],['Rakib','A','Forward'],['Nayeem','A','Forward'],
+ ['Shimanto','B','Goalkeeper'],['Sabbir','B','Goalkeeper'],['Opu','B','Goalkeeper'],
+ ['Rafi Sr.','C','Defense & Midfield'],['Shahadat Vi','C','Defense & Midfield'],['Rafi Jr.','C','Defense & Midfield'],['Dara Vi','C','Defense & Midfield'],['Raihan','C','Defense & Midfield'],['Jewel Vi','C','Defense & Midfield'],['Chandon Vi','C','Defense & Midfield'],['Rony Vi','C','Defense & Midfield'],['Mohi','C','Defense & Midfield'],['Antor','C','Defense & Midfield'],['Sobuj Vi','C','Defense & Midfield'],['Mizan Vi','C','Defense & Midfield']
+ ];
+ roster.forEach(([name,category,position])=>{if(!db.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))db.players.push({id:id(),name,category,position,teamId:club.id,number:'',photo:'',dob:''})});
+}
+migrateClubDefaults();
+
+function seedCommittee(){
+ db.committee=db.committee||[];
+ const roles=[['শাহাদত','সভাপতি'],['দারা','সাধারণ সম্পাদক'],['সবুজ','সাংগঠনিক সম্পাদক'],['নজরুল','অর্থ বিষয়ক সম্পাদক'],['রাকিব','মিডিয়া সেল'],['সুভী','ক্যাপ্টেন'],['রাফি সিনিয়র','ভাইস ক্যাপ্টেন']];
+ roles.forEach(([name,role])=>{if(!db.committee.some(c=>c.name===name&&c.role===role))db.committee.push({id:id(),name,role,start:'',end:'',phone:''})});
+}
+
+seedCommittee();
+
+function initTournamentSchedule(){
+ db.tournamentTeams=db.tournamentTeams||{A:'টিম A',B:'টিম B',C:'টিম C'};
+ if(!Array.isArray(db.tournamentFixtures)||!db.tournamentFixtures.length){
+  const rows=[
+   [1,'A','B','গ্রুপ পর্ব'],[2,'B','C','গ্রুপ পর্ব'],[6,'C','A','গ্রুপ পর্ব'],
+   [7,'A','B','গ্রুপ পর্ব'],[8,'B','C','গ্রুপ পর্ব'],[9,'C','A','গ্রুপ পর্ব'],
+   [10,'A','B','গ্রুপ পর্ব'],[13,'B','C','গ্রুপ পর্ব'],[14,'C','A','গ্রুপ পর্ব'],
+   [15,'A','B','গ্রুপ পর্ব'],[16,'B','C','গ্রুপ পর্ব'],[20,'C','A','গ্রুপ পর্ব'],
+   [21,'A','B','গ্রুপ পর্ব'],[22,'B','C','গ্রুপ পর্ব'],[23,'C','A','গ্রুপ পর্ব'],
+   [27,'A','B','গ্রুপ পর্ব'],[28,'B','C','গ্রুপ পর্ব'],[29,'C','A','গ্রুপ পর্ব']
+  ];
+  db.tournamentFixtures=rows.map((r,i)=>({id:'dpl26-'+(i+1),date:`2026-12-${String(r[0]).padStart(2,'0')}`,home:r[1],away:r[2],phase:r[3],note:''}));
+  db.tournamentFixtures.push(
+   {id:'dpl26-semi',date:'2026-12-30',home:'২য় স্থান',away:'৩য় স্থান',phase:'সেমিফাইনাল',note:'পয়েন্ট টেবিলের ২য় বনাম ৩য়'},
+   {id:'dpl26-final',date:'2026-12-31',home:'১ম স্থান',away:'সেমিফাইনাল বিজয়ী',phase:'ফাইনাল',note:'চ্যাম্পিয়ন নির্ধারণী ম্যাচ'}
+  );
+ }
+}
+initTournamentSchedule();
+
+
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+// Editing controls are restricted to an authenticated admin session in this browser.
+function isAdmin(){return !!cloudSession&&sessionStorage.getItem('fm_admin')==='yes'}
+document.addEventListener('click',function(e){
+ const el=e.target.closest('[onclick]');if(!el||isAdmin())return;
+ const code=el.getAttribute('onclick')||'';
+ if(/show\(|navGroupClick\(|adminLogin\(|setLanguage\(|closeModal\(|exportData\(|profile\(|document\.getElementById\('importFile'\)\.click/.test(code))return;
+ e.preventDefault();e.stopImmediatePropagation();alert('এডিট করার জন্য Admin PIN দিয়ে প্রবেশ করুন।');
+},true);
+document.addEventListener('submit',function(e){if(!isAdmin()){e.preventDefault();e.stopImmediatePropagation();alert('শুধুমাত্র অ্যাডমিন তথ্য পরিবর্তন করতে পারবেন।')}},true);
+document.addEventListener('change',function(e){if(e.target.id==='importFile'&&!isAdmin()){e.preventDefault();e.stopImmediatePropagation();e.target.value='';alert('Backup Restore করার জন্য Admin PIN দিয়ে প্রবেশ করুন।')}},true);
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(db));renderAll();
+  if(isAdmin())queueCloudSave();
+  return true
+ }catch(err){console.error(err);alert('ডেটা সেভ করা যায়নি / Save failed. ব্রাউজারের স্টোরেজ পূর্ণ হতে পারে। Backup নিয়ে রাখুন।');return false}
+}
+function setCloudStatus(message,kind='info'){
+ const el=document.getElementById('cloudStatus');if(!el)return;
+ el.textContent=message;el.dataset.kind=kind;
+}
+function queueCloudSave(){
+ cloudSaveChain=cloudSaveChain.then(()=>cloudSave()).catch(err=>{
+  console.error('Cloud save failed',err);setCloudStatus('Cloud save failed: '+(err.message||err),'error');
+ });
+}
+async function uploadDataImages(value){
+ const cache=new Map();
+ async function walk(node){
+  if(typeof node==='string'&&node.startsWith('data:image/')){
+   if(cache.has(node))return cache.get(node);
+   const blob=await fetch(node).then(r=>r.blob());
+   const ext=(blob.type.split('/')[1]||'jpeg').replace('jpeg','jpg');
+   const path='club/'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10)+'.'+ext;
+   const {error}=await sb.storage.from('club-images').upload(path,blob,{contentType:blob.type||'image/jpeg',cacheControl:'3600'});
+   if(error)throw error;
+   const {data}=sb.storage.from('club-images').getPublicUrl(path);
+   cache.set(node,data.publicUrl);return data.publicUrl;
+  }
+  if(Array.isArray(node)){for(let i=0;i<node.length;i++)node[i]=await walk(node[i]);return node;}
+  if(node&&typeof node==='object'){for(const k of Object.keys(node))node[k]=await walk(node[k]);return node;}
+  return node;
+ }
+ return walk(value);
+}
+async function cloudSave(){
+ if(!cloudSession||sessionStorage.getItem('fm_admin')!=='yes')return;
+ setCloudStatus('Saving to cloud…');
+ await uploadDataImages(db);
+ const {error}=await sb.from('app_state').upsert({id:1,data:db,updated_at:new Date().toISOString()},{onConflict:'id'});
+ if(error)throw error;
+ localStorage.setItem(KEY,JSON.stringify(db));
+ setCloudStatus('Cloud synced ✓','success');
+}
+async function loadCloudState(pushLocalIfEmpty=false){
+ const {data,error}=await sb.from('app_state').select('data').eq('id',1).maybeSingle();
+ if(error){setCloudStatus('Cloud read error: '+error.message,'error');return false;}
+ const remote=data?.data;
+ const hasRemote=remote&&typeof remote==='object'&&Array.isArray(remote.players)&&Array.isArray(remote.teams)&&Array.isArray(remote.matches);
+ if(hasRemote){db=remote;localStorage.setItem(KEY,JSON.stringify(db));}
+ else if(pushLocalIfEmpty&&cloudSession){await cloudSave();}
+ return !!hasRemote;
+}
+async function cloudBootstrap(){
+ setCloudStatus('Connecting to cloud…');
+ const {data}=await sb.auth.getSession();cloudSession=data.session;
+ try{const exists=await loadCloudState(false);if(!exists)setCloudStatus('Cloud database is ready. Admin login needed for first sync.');else setCloudStatus('Connected · Public data loaded','success');}
+ catch(err){console.error(err);setCloudStatus('Cloud connection failed: '+(err.message||err),'error');}
+ renderAll();renderAdmin();applyLanguage();
+}
+
+
+function compressImageFile(file,maxSide=220,quality=.48){
+ return new Promise((resolve,reject)=>{
+  if(!file)return reject(new Error('No image selected.'));
+  if(file.type && !file.type.startsWith('image/'))return reject(new Error('Please select an image file.'));
+  const objectUrl=URL.createObjectURL(file);
+  const finish=(source,w,h)=>{
+   try{
+    const scale=Math.min(1,maxSide/Math.max(w,h));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(w*scale));
+    canvas.height=Math.max(1,Math.round(h*scale));
+    const ctx=canvas.getContext('2d');
+    if(!ctx)throw new Error('Image canvas is unavailable.');
+    ctx.drawImage(source,0,0,canvas.width,canvas.height);
+    const data=canvas.toDataURL('image/jpeg',quality);
+    URL.revokeObjectURL(objectUrl);
+    resolve(data);
+   }catch(err){URL.revokeObjectURL(objectUrl);reject(err)}
+  };
+  const img=new Image();
+  img.onload=()=>finish(img,img.naturalWidth||img.width,img.naturalHeight||img.height);
+  img.onerror=()=>{
+   if(window.createImageBitmap){
+    createImageBitmap(file).then(bitmap=>{
+     finish(bitmap,bitmap.width,bitmap.height);
+     if(bitmap.close)bitmap.close();
+    }).catch(()=>{URL.revokeObjectURL(objectUrl);reject(new Error('এই ছবির ফরম্যাটটি ব্রাউজারে খোলা যাচ্ছে না। JPG বা PNG ছবি ব্যবহার করুন।'))});
+   }else{
+    URL.revokeObjectURL(objectUrl);
+    reject(new Error('এই ছবির ফরম্যাটটি ব্রাউজারে খোলা যাচ্ছে না। JPG বা PNG ছবি ব্যবহার করুন।'));
+   }
+  };
+  img.src=objectUrl;
+ });
+}
+
+const UI_TRANSLATIONS = {
+ 'ড্যাশবোর্ড':'Dashboard','দল':'Teams','খেলোয়াড়':'Players','সিজন':'Seasons','ফিক্সচার':'Fixtures',
+ 'ম্যাচ ফলাফল':'Results','পয়েন্ট টেবিল':'Standings','পরিসংখ্যান':'Statistics','অ্যাওয়ার্ডস':'Awards',
+ 'লাইনআপ':'Lineup','কমিটি':'Committee','অ্যাডমিন':'Admin','সেটিংস':'Settings',
+ 'সক্রিয় সিজনের পয়েন্ট টেবিল':'Active Season Standings','সাম্প্রতিক ম্যাচ':'Recent Matches',
+ 'ক্লাব পরিচিতি':'Club Overview','ক্লাবের মূল ২৪ জন খেলোয়াড়':'Players',
+ 'সিজন ব্যবস্থাপনা':'Season Management','ফিক্সচার ও পরবর্তী ম্যাচ':'Schedule Match',
+ 'ম্যাচ সেন্টার':'Results','পয়েন্ট টেবিল ও শৃঙ্খলা':'League Table & Discipline',
+ 'সিজন পরিসংখ্যান':'Season Statistics','সিজন অ্যাওয়ার্ডস ও রেকর্ড':'Season Awards & Records',
+ 'টিম লাইনআপ ও ফরমেশন':'Team Lineup & Formation','কমিটি ও দায়িত্ব':'Committee & Roles',
+ 'অ্যাডমিন প্যানেল':'Admin Panel','সেটিংস ও নিয়ম':'Settings & Rules',
+ 'গোল ও অ্যাসিস্ট ইভেন্ট':'Goals & Assists Events','কার্ড ইভেন্ট':'Card Events',
+ 'ট্রাইব্রেকার (শুধু নকআউট ম্যাচ)':'Penalty Shootout (Knockout Matches Only)',
+ 'গোল্ডেন বুট':'Golden Boot','Schedule Match':'Schedule Match','Players':'Players','Home':'Home','Team':'Team','Season':'Season',
+ 'Backup':'Backup','Restore':'Restore','নতুন দল':'Add Team','দল যোগ':'Add Team',
+ 'খেলোয়াড় যোগ':'Add Player','নতুন খেলোয়াড়':'New Player','নতুন সিজন':'New Season',
+ 'ম্যাচ যোগ':'Add Match','কমিটি সদস্য যোগ':'Add Committee Member',
+ 'খেলোয়াড়ের নাম':'Player Name','দলের নাম':'Team Name','সিজনের নাম':'Season Name',
+ 'শুরুর তারিখ':'Start Date','শেষের তারিখ':'End Date','জার্সি নম্বর':'Jersey Number',
+ 'পজিশন':'Position','ক্যাটাগরি':'Category','জন্মতারিখ':'Date of Birth',
+ 'ছবির URL (ঐচ্ছিক)':'Photo URL (Optional)','ছবি আপলোড':'Upload Photo',
+ 'টিমের নাম':'Team Name','টিম লোগো':'Team Logo','লোগো পরিবর্তন':'Change Logo',
+ 'খেলোয়াড়':'Players','সেভ':'Save','পরিবর্তন সেভ':'Save Changes','এডিট':'Edit',
+ 'ডিলিট':'Delete','মুছে ফেলুন':'Delete','সক্রিয় করুন':'Set Active','সক্রিয় সিজন':'Active Season',
+ 'গোল':'Goals','অ্যাসিস্ট':'Assists','হলুদ কার্ড':'Yellow Cards','লাল কার্ড':'Red Cards',
+ 'জয়':'Wins','ড্র':'Draws','হার':'Losses','পয়েন্ট':'Points','তারিখ':'Date',
+ 'ফলাফল':'Result','সম্পন্ন ম্যাচ':'Completed Matches','আসন্ন / নির্ধারিত ম্যাচ':'Upcoming / Scheduled Matches',
+ 'এখনো নেই':'None yet','এখনো নির্ধারিত নয়':'Not set yet','অ্যাডমিন প্রবেশ':'Admin Login',
+ 'দ্রুত ব্যবস্থাপনা':'Quick Management','আনলকড':'Unlocked',
+ 'সব তথ্য এই ডিভাইসের ব্রাউজারে স্বয়ংক্রিয়ভাবে সেভ হবে। নিয়মিত Backup ডাউনলোড করে রাখুন।':'All data is saved automatically in this browser on this device. Download a backup regularly.',
+ 'প্রথমে দল ও সিজন তৈরি করুন।':'Create a team and a season first.',
+ 'ছবি আপলোড অথবা সরাসরি ছবির URL—দুইভাবেই যোগ করা যাবে। নতুন ছবি আপলোড করলে সেটি URL-এর ছবির জায়গা নেবে।':'Upload a photo from your device or use a direct image URL. A newly uploaded photo replaces the URL photo.',
+ 'মোবাইল গ্যালারি বা কম্পিউটার থেকে ছবি নির্বাচন করুন। ছবি স্বয়ংক্রিয়ভাবে ছোট করে সেভ হবে।':'Choose a photo from your phone gallery or computer. The image will be resized automatically before saving.',
+ 'এই সিজনের এই টিমের জন্য আলাদা লোগো আপলোড করুন':'Upload a separate logo for this team in this season',
+ 'একজন খেলোয়াড়কে একই সিজনে একাধিক স্কোয়াডে না রাখাই নিয়ম':'A player should not be assigned to multiple squads in the same season'
+};
+function currentLanguage(){return localStorage.getItem('fm_language')||'bn'}
+function translateText(value){
+ if(currentLanguage()==='bn')return value;
+ let out=value;
+ Object.keys(UI_TRANSLATIONS).sort((a,b)=>b.length-a.length).forEach(bn=>{out=out.split(bn).join(UI_TRANSLATIONS[bn])});
+ return out;
+}
+function applyLanguage(root=document){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{
+  if(n.parentElement?.closest('[data-user-content],input,textarea,option[data-user-content]'))return;
+  if(!n.nodeValue.trim())return;
+  // Preserve the original Bengali text so the language can switch both ways.
+  if(n.__bnOriginalText===undefined)n.__bnOriginalText=n.nodeValue;
+  n.nodeValue=currentLanguage()==='en'?translateText(n.__bnOriginalText):n.__bnOriginalText;
+ });
+ root.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el=>{
+  if(el.dataset.bnPlaceholder===undefined)el.dataset.bnPlaceholder=el.placeholder;
+  el.placeholder=currentLanguage()==='en'?translateText(el.dataset.bnPlaceholder):el.dataset.bnPlaceholder;
+ });
+ const chooser=document.getElementById('languageSelect');
+ if(chooser)chooser.value=currentLanguage();
+}
+function setLanguage(lang){
+ localStorage.setItem('fm_language',lang==='en'?'en':'bn');
+ renderAll();
+ applyLanguage();
+}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function teamName(i){return db.teams.find(x=>x.id===i)?.name||db.seasons.flatMap(s=>s.squads||[]).find(x=>x.id===i)?.name||'Unknown'}
+function playerName(i){return db.players.find(x=>x.id===i)?.name||'Unknown'}
+const navGroups=[
+ {id:'home',view:'dashboard',label:'⌂ Home'},
+ {id:'team',view:'teams',label:'♧ Team',children:[['players','♟ Players']]},
+ {id:'season',view:'seasons',label:'▣ Season',children:[['fixtures','▦ Fixtures'],['matches','⚽ Results'],['table','▥ Standings'],['leaders','▤ Statistics'],['awards','★ Awards']]},
+ {id:'committee',view:'committee',label:'♣ Committee'},
+ {id:'admin',view:'admin',label:'⚙ Admin'},
+ {id:'settings',view:'settings',label:'⚙ Settings'}
+];
+let activeNavGroup='home',openNavGroup='';
+function renderNav(){
+ const nav=document.getElementById('nav');
+ nav.innerHTML=navGroups.map(g=>`<div class="nav-group"><button class="nav-group-toggle ${activeNavGroup===g.id?'active':''}" onclick="navGroupClick('${g.id}')">${g.label}${g.children?'<span class=nav-chevron>⌄</span>':''}</button>${g.children?`<div class="nav-submenu ${openNavGroup===g.id?'open':''}">${g.children.map(([k,v])=>`<button class="nav-subitem ${document.getElementById(k)?.classList.contains('active')?'active':''}" onclick="show('${k}')">${v}</button>`).join('')}</div>`:''}</div>`).join('');
+}
+function navGroupClick(id){const g=navGroups.find(x=>x.id===id);if(!g)return;activeNavGroup=id;if(g.children){const shouldOpen=openNavGroup!==id;show(g.view,false);openNavGroup=shouldOpen?id:'';}else{openNavGroup='';show(g.view,false)}renderNav()}
+function show(k,b){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));const target=document.getElementById(k);if(target)target.classList.add('active');const g=navGroups.find(x=>x.view===k||(x.children||[]).some(y=>y[0]===k));if(g){activeNavGroup=g.id;if(g.children)openNavGroup=g.id;}renderNav();renderAll()}
+renderNav();
+function modal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modal').classList.add('open');applyLanguage(document.getElementById('modal'))}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function field(label,name,value='',type='text',extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${extra}></div>`}
+function selectField(label,name,items,value=''){return `<div class="field"><label>${label}</label><select name="${name}">${items.map(x=>`<option value="${esc(x.id)}" ${x.id===value?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`}
+function teamForm(t){t=t||{};modal(t.id?'দল এডিট':'নতুন দল',`<form id="f" onsubmit="saveTeam(event,'${t.id||''}')"><div class="formgrid">${field('দলের নাম','name',t.name||'')}${field('শর্ট নাম','short',t.short||'')}${field('কোচ / ম্যানেজার','manager',t.manager||'')}</div><div class="formactions"><button>সেভ</button></div></form>`)}
+function saveTeam(e,key){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(!d.name.trim())return alert('দলের নাম দিন');if(key)Object.assign(db.teams.find(x=>x.id===key),d);else db.teams.push({id:id(),...d});closeModal();save()}
+function playerForm(p){
+ p=p||{};
+ const preview=p.photo?`<img id="playerPhotoPreview" src="${esc(p.photo)}" style="width:86px;height:86px;border-radius:18px;object-fit:cover;border:1px solid rgba(160,220,245,.35);box-shadow:0 8px 24px rgba(0,0,0,.25)">`:`<div id="playerPhotoPreview" class="photo-placeholder">⚽</div>`;
+ modal(p.id?'খেলোয়াড় এডিট':'নতুন খেলোয়াড়',`<form id="f" onsubmit="savePlayer(event,'${p.id||''}')">
+ <div class="photo-upload-row"><div id="playerPhotoPreviewWrap">${preview}</div><div class="field" style="flex:1"><label>খেলোয়াড়ের ছবি আপলোড</label><input name="photoFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewPlayerPhoto(this)"><div class="tabsnote">মোবাইল গ্যালারি বা কম্পিউটার থেকে ছবি নির্বাচন করুন। ছবি স্বয়ংক্রিয়ভাবে ছোট করে সেভ হবে।</div></div></div>
+ <div class="formgrid">${field('খেলোয়াড়ের নাম','name',p.name||'')}${selectField('দল','teamId',db.teams,p.teamId||'')}${field('জার্সি নম্বর','number',p.number||'','number')}${field('পজিশন','position',p.position||'')}${field('ক্যাটাগরি','category',p.category||'')}${field('ছবির URL (ঐচ্ছিক)','photo',p.photo||'','url')}${field('জন্মতারিখ','dob',p.dob||'','date')}</div>
+ <div class="formactions"><button>সেভ</button></div></form><p class="tabsnote">ছবি আপলোড অথবা সরাসরি ছবির URL—দুইভাবেই যোগ করা যাবে। নতুন ছবি আপলোড করলে সেটি URL-এর ছবির জায়গা নেবে।</p>`);
+}
+
+async function previewPlayerPhoto(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ const box=document.getElementById('playerPhotoPreviewWrap');
+ if(box)box.innerHTML='<div class="photo-placeholder">…</div>';
+ try{
+  const data=await compressImageFile(file,160,.38);
+  if(box)box.innerHTML=`<img id="playerPhotoPreview" src="${data}" style="width:86px;height:86px;border-radius:18px;object-fit:cover;border:1px solid rgba(160,220,245,.35)">`;
+  input.dataset.compressedPhoto=data;
+ }catch(err){
+  input.value='';delete input.dataset.compressedPhoto;
+  if(box)box.innerHTML='<div id="playerPhotoPreview" class="photo-placeholder">⚽</div>';
+  alert('ছবি খোলা যায়নি / Could not open image: '+err.message+'\\nঅনুগ্রহ করে JPG বা PNG ছবি ব্যবহার করুন। / Please use a JPG or PNG image.');
+ }
+}
+async function savePlayer(e,key){
+ e.preventDefault();
+ const form=e.target;
+ const photoInput=form.elements.namedItem('photoFile');
+ const d=Object.fromEntries(new FormData(form));
+ delete d.photoFile;
+ if(!d.name.trim())return alert('নাম দিন / Enter player name');
+ try{
+  // compressedPhoto is stored on the INPUT element, not on the File object.
+  const selectedFile=photoInput?.files?.[0];
+  const preparedPhoto=photoInput?.dataset?.compressedPhoto;
+  if(selectedFile)d.photo=preparedPhoto||await compressImageFile(selectedFile,160,.38);
+  const player=key?db.players.find(x=>x.id===key):null;
+  if(key&&player)Object.assign(player,d);
+  else db.players.push({id:id(),...d});
+  if(save())closeModal();
+ }catch(err){
+  console.error('savePlayer failed',err);
+  alert('ছবি সেভ করা যায়নি / Could not save photo: '+(err?.message||err));
+ }
+}
+function seasonForm(s){s=s||{};modal(s.id?'সিজন এডিট':'নতুন সিজন',`<form id="f" onsubmit="saveSeason(event,'${s.id||''}')"><div class="formgrid">${field('সিজনের নাম','name',s.name||'')}${field('শুরুর তারিখ','start',s.start||'','date')}${field('শেষের তারিখ','end',s.end||'','date')}</div><div class="formactions"><button>সেভ</button></div></form>`)}
+function saveSeason(e,key){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(!d.name.trim())return alert('সিজনের নাম দিন');if(key)Object.assign(db.seasons.find(x=>x.id===key),d);else{let s={id:id(),...d,squads:[]};db.seasons.push(s);db.activeSeason=s.id}closeModal();save()}
+function eventRows(arr,type){return arr.map(x=>`<div class="formgrid eventrow" style="margin:8px 0"><div class="field"><label>${type==='goal'?'গোলদাতা':'কার্ড পাওয়া খেলোয়াড়'}</label><select name="${type}Player">${type==='goal'?`<option value="" ${!x.playerId?'selected':''}>গোলদাতা নির্বাচন করুন</option>`:''}${db.players.map(p=>`<option value="${p.id}" ${p.id===x.playerId?'selected':''}>${esc(p.name)} (${esc(teamName(p.teamId))})</option>`).join('')}</select></div>${type==='goal'?`<div class="field"><label>অ্যাসিস্ট (না থাকলে ফাঁকা)</label><select name="assistPlayer"><option value="">কেউ নয়</option>${db.players.map(p=>`<option value="${p.id}" ${p.id===x.assistId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>`:`<div class="field"><label>কার্ড</label><select name="cardType"><option value="Y" ${x.type==='Y'?'selected':''}>হলুদ</option><option value="R" ${x.type==='R'?'selected':''}>লাল</option></select></div>`}<button type="button" class="danger" onclick="this.parentElement.remove()">বাদ</button></div>`).join('')}
+function fixtureForm(m){
+ m=m||{};let seasonId=m.seasonId||document.getElementById('fixtureSeasonFilter')?.value||db.activeSeason||db.seasons[0]?.id||'',season=db.seasons.find(s=>s.id===seasonId),squads=season?.squads||[],home=m.home||squads[0]?.id||'',away=m.away||squads[1]?.id||'';
+ if(!season||squads.length<2)return alert('এই Season-এ অন্তত ২টি টিম তৈরি করুন এবং লোগো যোগ করুন।');
+ const teamField=(label,name,selected)=>`<div class="field"><label>${label}</label><div class="fixture-team-select"><span class="squad-brand" id="fixture${name==='home'?'Home':'Away'}Logo">${(()=>{let q=squads.find(x=>x.id===selected);return q?.logo?`<img src="${esc(q.logo)}" alt="">`:'⚽'})()}</span><select name="${name}" id="fixture${name==='home'?'Home':'Away'}" onchange="updateFixtureTeamLogo('${name}')">${squads.map(q=>`<option value="${q.id}" ${q.id===selected?'selected':''}>${esc(q.name)}</option>`).join('')}</select></div></div>`;
+ modal(m.id?'Schedule Edit':'Add Schedule Match',`<form id="f" onsubmit="saveFixture(event,'${m.id||''}')"><div class="formgrid"><div class="field"><label>Season</label><select name="seasonId" id="fixtureSeason" onchange="changeFixtureSeason(this.value)">${db.seasons.map(x=>`<option value="${x.id}" ${x.id===seasonId?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>${field('Match Date','date',m.date||new Date().toISOString().slice(0,10),'date')}${teamField('Home Team','home',home)}${teamField('Away Team','away',away)}${field('Match Note','note',m.note||'')}</div><p class="notice" style="margin-top:12px">Schedule will be saved without a result. Add the score after the match is played.</p><div class="formactions"><button>Save Schedule</button></div></form>`);
+}
+function updateFixtureTeamLogo(side){const seasonId=document.getElementById('fixtureSeason')?.value,q=db.seasons.find(s=>s.id===seasonId)?.squads?.find(x=>x.id===document.getElementById('fixture'+(side==='home'?'Home':'Away'))?.value),box=document.getElementById('fixture'+(side==='home'?'Home':'Away')+'Logo');if(box)box.innerHTML=q?.logo?`<img src="${esc(q.logo)}" alt="">`:'⚽'}
+function changeFixtureSeason(seasonId){let squads=db.seasons.find(s=>s.id===seasonId)?.squads||[];['fixtureHome','fixtureAway'].forEach((id,i)=>{let el=document.getElementById(id);if(!el)return;el.innerHTML=squads.map((q,j)=>`<option value="${q.id}">${esc(q.name)}</option>`).join('');if(squads[i])el.value=squads[i].id});updateFixtureTeamLogo('home');updateFixtureTeamLogo('away')}
+function saveFixture(e,key){e.preventDefault();let d=Object.fromEntries(new FormData(e.target)),season=db.seasons.find(x=>x.id===d.seasonId),squads=season?.squads||[];if(!season)return alert('আগে Season তৈরি করুন');if(!squads.some(x=>x.id===d.home)||!squads.some(x=>x.id===d.away))return alert('শুধু নির্বাচিত Season-এর টিম বেছে নিন');if(d.home===d.away)return alert('একই দল দুই পাশে দেওয়া যাবে না');let m={id:key||id(),seasonId:d.seasonId,date:d.date,home:d.home,away:d.away,hg:null,ag:null,status:'Scheduled',note:d.note||'',goals:[],cards:[],ph:null,pa:null};if(key)Object.assign(db.matches.find(x=>x.id===key),m);else db.matches.push(m);closeModal();save()}
+function matchForm(m,asResult){m=m||{};let seasonId=m.seasonId||db.activeSeason||db.seasons[0]?.id||'',season=db.seasons.find(s=>s.id===seasonId),squads=season?.squads||[],home=m.home||squads[0]?.id||'',away=m.away||squads[1]?.id||'';modal(m.id?'ম্যাচ এডিট':'নতুন ম্যাচ',`<form id="f" onsubmit="saveMatch(event,'${m.id||''}')"><div class="formgrid"><div class="field"><label>সিজন</label><select name="seasonId" id="matchSeason" onchange="changeMatchSeason(this.value)">${db.seasons.map(x=>`<option value="${x.id}" ${x.id===seasonId?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>${field('তারিখ','date',m.date||new Date().toISOString().slice(0,10),'date')}<div class="field"><label>হোম স্কোয়াড</label><select name="home" id="matchHome">${squads.map(x=>`<option value="${x.id}" ${x.id===home?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="field"><label>অ্যাওয়ে স্কোয়াড</label><select name="away" id="matchAway">${squads.map(x=>`<option value="${x.id}" ${x.id===away?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>${field('হোম গোল','hg',m.status==='Played'?(m.hg??0):'','number','min="0" oninput="syncGoalRowsFromScore()"')}${field('অ্যাওয়ে গোল','ag',m.status==='Played'?(m.ag??0):'','number','min="0" oninput="syncGoalRowsFromScore()"')}<div class="field"><label>স্ট্যাটাস</label><select name="status"><option value="Scheduled" ${m.status==='Scheduled'&&!asResult?'selected':''}>Scheduled</option><option value="Played" ${(!m.status||m.status==='Played'||asResult)?'selected':''}>Played</option></select></div>${field('ম্যাচ নোট','note',m.note||'')}</div><hr style="border-color:#29495c;margin:18px 0"><div class="sectionhead"><h3>গোল ও অ্যাসিস্ট ইভেন্ট</h3><button type="button" class="secondary" onclick="syncGoalRowsFromScore()">স্কোর অনুযায়ী গোল সারি</button></div><p class="tabsnote">দুই দলের স্কোর লিখলে মোট গোলের সমান সারি তৈরি হবে। প্রতিটি গোলের গোলদাতা নির্বাচন করুন; অ্যাসিস্ট না থাকলে ‘কেউ নয়’ রাখুন।</p><div id="goals">${eventRows(m.goals||[],'goal')}</div><div class="sectionhead"><h3>কার্ড ইভেন্ট</h3><button type="button" class="secondary" onclick="addEvent('cards','card')">＋ কার্ড ইভেন্ট</button></div><div id="cards">${eventRows(m.cards||[],'card')}</div><hr style="border-color:#29495c;margin:18px 0"><h3>ট্রাইব্রেকার (শুধু নকআউট ম্যাচ)</h3><div class="formgrid">${field('হোম দলের পেনাল্টি গোল','ph',m.ph??'','number','min="0"')}${field('অ্যাওয়ে দলের পেনাল্টি গোল','pa',m.pa??'','number','min="0"')}</div><p class="tabsnote">পেনাল্টি শুটআউটের গোল ম্যাচের স্কোর বা খেলোয়াড়ের সাধারণ গোল/অ্যাসিস্টে যোগ হবে না। শুধু টাইব্রেকার/অগ্রগতি নির্ধারণে ব্যবহৃত হবে।</p><div class="formactions"><button>ম্যাচ সেভ</button></div></form>`);if(m.status==='Played'&&(m.goals||[]).length!==(Number(m.hg||0)+Number(m.ag||0)))setTimeout(()=>syncGoalRowsFromScore(),0)}
+function changeMatchSeason(seasonId){
+ let squads=db.seasons.find(s=>s.id===seasonId)?.squads||[];
+ ['matchHome','matchAway'].forEach((id,i)=>{let el=document.getElementById(id);el.innerHTML=squads.map((q,j)=>`<option value="${q.id}">${esc(q.name)}</option>`).join('');if(squads[i])el.value=squads[i].id});
+}
+function addEvent(id,type){let box=document.getElementById(id),div=document.createElement('div');div.innerHTML=eventRows([{playerId:type==='goal'?'':db.players[0]?.id||'',assistId:'',type:'Y'}],type);box.append(...div.children)}
+function syncGoalRowsFromScore(force=false){const box=document.getElementById('goals'),hg=document.querySelector('[name=hg]'),ag=document.querySelector('[name=ag]');if(!box||!hg||!ag)return;const a=Math.max(0,Math.floor(Number(hg.value)||0)),b=Math.max(0,Math.floor(Number(ag.value)||0)),target=a+b;let rows=[...box.querySelectorAll('.eventrow')];if(force){box.innerHTML='';rows=[]}while(rows.length<target){let div=document.createElement('div');div.innerHTML=eventRows([{playerId:'',assistId:''}],'goal');box.append(...div.children);rows=[...box.querySelectorAll('.eventrow')]}while(rows.length>target){rows.pop().remove()}}
+function saveMatch(e,key){e.preventDefault();let f=e.target,d=Object.fromEntries(new FormData(f));if(d.home===d.away)return alert('একই দল দুই পাশে দেওয়া যাবে না');let goals=[...f.querySelectorAll('#goals .eventrow')].map(r=>({playerId:r.querySelector('[name=goalPlayer]').value,assistId:r.querySelector('[name=assistPlayer]').value}));let cards=[...f.querySelectorAll('#cards .eventrow')].map(r=>({playerId:r.querySelector('[name=cardPlayer]').value,type:r.querySelector('[name=cardType]').value}));let played=d.status==='Played';if(played&&(d.hg===''||d.ag===''))return alert('ফলাফল সেভ করতে দুই দলের গোল সংখ্যা লিখুন');if(played){let total=+d.hg + +d.ag;if(goals.length!==total)return alert('স্কোর অনুযায়ী '+total+'টি গোল ইভেন্ট দরকার। স্কোরের পাশে “স্কোর অনুযায়ী গোল সারি” চাপুন।');if(goals.some(g=>!g.playerId))return alert('প্রতিটি গোলের গোলদাতা নির্বাচন করুন।');if(goals.some(g=>g.assistId&&g.assistId===g.playerId))return alert('একই খেলোয়াড় গোলদাতা ও অ্যাসিস্ট—দুইটি হতে পারবেন না।');let season=db.seasons.find(x=>x.id===d.seasonId),allowed=new Set((season?.squads||[]).filter(q=>q.id===d.home||q.id===d.away).flatMap(q=>q.playerIds||[]));if(goals.some(g=>!allowed.has(g.playerId)||g.assistId&&!allowed.has(g.assistId)))return alert('গোলদাতা ও অ্যাসিস্ট নির্বাচিত দুই দলের স্কোয়াডের খেলোয়াড় হতে হবে।')}let m={id:key||id(),seasonId:d.seasonId,date:d.date,home:d.home,away:d.away,hg:played?+d.hg:null,ag:played?+d.ag:null,status:d.status,note:d.note,goals:played?goals:[],cards:played?cards:[],ph:played&&d.ph!==''?+d.ph:null,pa:played&&d.pa!==''?+d.pa:null};if(!m.seasonId)return alert('আগে সিজন তৈরি করুন');if(key)Object.assign(db.matches.find(x=>x.id===key),m);else db.matches.push(m);closeModal();save()}
+function del(type,key){if(!confirm('নিশ্চিতভাবে মুছে ফেলবেন?'))return;db[type]=db[type].filter(x=>x.id!==key);save()}
+function renderTeams(){document.getElementById('teamList').innerHTML=db.teams.length?`<div class="grid">${db.teams.map(t=>`<div class="card"><h3>${esc(t.name)}</h3><div class="muted">${esc(t.short||'')} ${t.manager?'• '+esc(t.manager):''}</div><p>${db.players.filter(p=>p.teamId===t.id).length} জন খেলোয়াড়</p><div class="actions"><button class="secondary" onclick="teamForm(db.teams.find(x=>x.id==='${t.id}'))">এডিট</button><button class="danger" onclick="del('teams','${t.id}')">ডিলিট</button></div></div>`).join('')}</div>`:'<div class="empty">এখনো কোনো দল যোগ করা হয়নি।</div>'}
+function renderPlayers(){document.getElementById('playerList').innerHTML=db.players.length?`<div class="tablewrap"><table><thead><tr><th>খেলোয়াড়</th><th>দল</th><th>গোল</th><th>অ্যাসিস্ট</th><th>হলুদ</th><th>লাল</th><th></th></tr></thead><tbody>${db.players.map(p=>{let s=career(p.id);return `<tr><td><div class="playerrow"><img class="playerpic" src="${esc(p.photo||'')}" onerror="this.style.display='none'"><div><b>${esc(p.name)}</b><div class="muted small">#${esc(p.number||'—')} • ${esc(p.position||'')} ${p.category?'• Category '+esc(p.category):''}</div></div></div></td><td>${esc(teamName(p.teamId))}</td><td>${s.goals}</td><td>${s.assists}</td><td>${s.yellow}</td><td>${s.red}</td><td><div class="actions"><button class="secondary" onclick="profile('${p.id}')">প্রোফাইল</button><button class="secondary" onclick="playerForm(db.players.find(x=>x.id==='${p.id}'))">এডিট</button><button class="danger" onclick="del('players','${p.id}')">×</button></div></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">খেলোয়াড় যোগ করলে এখানে দেখা যাবে।</div>'}
+function career(pid){let s={matches:0,goals:0,assists:0,yellow:0,red:0};db.matches.filter(m=>m.status==='Played').forEach(m=>{let ss=db.seasons.find(z=>z.id===m.seasonId);if((ss?.squads||[]).some(q=>(q.id===m.home||q.id===m.away)&&(q.playerIds||[]).includes(pid)))s.matches++;m.goals?.forEach(g=>{if(g.playerId===pid)s.goals++;if(g.assistId===pid)s.assists++});m.cards?.forEach(c=>{if(c.playerId===pid)c.type==='Y'?s.yellow++:s.red++})});return s}
+function profile(pid){let p=db.players.find(x=>x.id===pid),s=career(pid);let seasonRows=db.seasons.map(se=>{let z={g:0,a:0,y:0,r:0,apps:0};db.matches.filter(m=>m.seasonId===se.id&&m.status==='Played').forEach(m=>{let ssx=db.seasons.find(sx=>sx.id===m.seasonId);if((ssx?.squads||[]).some(q=>(q.id===m.home||q.id===m.away)&&(q.playerIds||[]).includes(pid)))z.apps++;(m.goals||[]).forEach(g=>{if(g.playerId===pid)z.g++;if(g.assistId===pid)z.a++});(m.cards||[]).forEach(c=>{if(c.playerId===pid)c.type==='Y'?z.y++:z.r++})});return `<tr><td>${esc(se.name)}</td><td>${z.apps}</td><td>${z.g}</td><td>${z.a}</td><td>${z.y}</td><td>${z.r}</td></tr>`}).join('');modal('ক্যারিয়ার প্রোফাইল',`<div class="playerrow"><img class="playerpic" style="width:76px;height:76px" src="${esc(p.photo||'')}" onerror="this.style.display='none'"><div><h2>${esc(p.name)}</h2><div class="muted">${esc(teamName(p.teamId))} • #${esc(p.number||'—')} • ${esc(p.position||'')} ${p.category?'• Category '+esc(p.category):''}</div></div></div><div class="grid" style="margin-top:16px">${[['ম্যাচ',s.matches],['গোল',s.goals],['অ্যাসিস্ট',s.assists],['হলুদ কার্ড',s.yellow],['লাল কার্ড',s.red]].map(([a,b],i)=>`<div class="card metric-card"><div class="metric-icon">${['👥','⚽','🏆','📅','🥅','🟨'][i]}</div><div class="metric-copy"><div class="muted">${a}</div><div class="metric">${b}</div></div></div>`).join('')}</div><h3>সিজনভিত্তিক ক্যারিয়ার</h3><div class="tablewrap"><table><thead><tr><th>সিজন</th><th>ম্যাচ</th><th>গোল</th><th>অ্যাসিস্ট</th><th>হলুদ</th><th>লাল</th></tr></thead><tbody>${seasonRows}</tbody></table></div><p class="tabsnote">ক্যারিয়ার হিসাব সব সিজনের সম্পন্ন ম্যাচ থেকে স্বয়ংক্রিয়ভাবে তৈরি। পেনাল্টি শুটআউটের গোল এখানে গণনা হয় না।</p>`)}
+function renderSeasons(){document.getElementById('seasonList').innerHTML=db.seasons.length?db.seasons.map(s=>`<div class="card" style="margin-bottom:10px"><div class="sectionhead" style="margin:0"><div><b>${esc(s.name)}</b><div class="muted small">${esc(s.start||'')} — ${esc(s.end||'')}</div></div><div class="actions"><button class="secondary" onclick="db.activeSeason='${s.id}';save()">সক্রিয় করুন</button><button class="secondary" onclick="seasonForm(db.seasons.find(x=>x.id==='${s.id}'))">এডিট</button><button onclick="squadForm('${s.id}')">স্কোয়াড ভাগ</button><button class="danger" onclick="del('seasons','${s.id}')">ডিলিট</button></div></div>${db.activeSeason===s.id?'<span class="pill">সক্রিয় সিজন</span>':''}<div class="tabsnote" style="margin-top:10px">সিজন স্কোয়াড: ${(s.squads||[]).length} • বরাদ্দ খেলোয়াড়: ${[...new Set((s.squads||[]).flatMap(q=>q.playerIds||[]))].length}/24</div>${(s.squads||[]).map(q=>`<div class="season-team-row"><span class="squad-brand">${q.logo?`<img src="${esc(q.logo)}" alt="">`:'🛡️'}</span><span><b>${esc(q.name)}</b><small class="muted"> • ${(q.playerIds||[]).length} players</small></span></div>`).join('')}</div>`).join(''):'<div class="empty">সিজন তৈরি করুন।</div>'}
+function stats(season){let seasonObj=db.seasons.find(x=>x.id===season);let rows=(seasonObj?.squads||[]).map(t=>({id:t.id,name:t.name,P:0,W:0,D:0,L:0,GF:0,GA:0,GD:0,pts:0,Y:0,R:0,CP:0}));db.matches.filter(m=>m.seasonId===season&&m.status==='Played').forEach(m=>{let h=rows.find(x=>x.id===m.home),a=rows.find(x=>x.id===m.away);if(!h||!a)return;h.P++;a.P++;h.GF+=m.hg;h.GA+=m.ag;a.GF+=m.ag;a.GA+=m.hg;m.cards?.forEach(c=>{let r=rows.find(x=>(seasonObj?.squads||[]).some(q=>q.id===x.id&&(q.playerIds||[]).includes(c.playerId)));if(r){if(c.type==='Y')r.Y++;else r.R++}});if(m.hg>m.ag){h.W++;a.L++}else if(m.hg<m.ag){a.W++;h.L++}else{h.D++;a.D++}});rows.forEach(r=>{r.GD=r.GF-r.GA;r.pts=r.W*db.settings.win+r.D*db.settings.draw+r.L*db.settings.loss;r.CP=r.Y*db.settings.yellowPenalty+r.R*db.settings.redPenalty});return rows.sort((a,b)=>b.pts-a.pts||b.GD-a.GD||b.GF-a.GF||a.CP-b.CP||b.W-a.W||a.name.localeCompare(b.name))}
+function tableHTML(rows){return `<div class="tablewrap"><table><thead><tr><th>#</th><th>দল</th><th>ম্যাচ</th><th>জয়</th><th>ড্র</th><th>হার</th><th>গোল+</th><th>গোল−</th><th>গোল ব্যবধান</th><th>কার্ড পেনাল্টি</th><th>পয়েন্ট</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td><span class="rank-badge rank-${i+1}">${i+1}</span></td><td><div class="season-team-row"><span class="squad-brand">${(db.seasons.find(se=>se.id===document.getElementById('tableSeason')?.value||db.activeSeason)?.squads||[]).find(q=>q.id===r.id)?.logo?`<img src="${esc((db.seasons.find(se=>se.id===document.getElementById('tableSeason')?.value||db.activeSeason)?.squads||[]).find(q=>q.id===r.id).logo)}">`:'⚽'}</span><b>${esc(r.name)}</b></div></td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${r.GF}</td><td>${r.GA}</td><td class="${r.GD>0?'green':r.GD<0?'red':''}">${r.GD>0?'+':''}${r.GD}</td><td>${r.CP}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div><p class="tabsnote">টাইব্রেক ক্রম: পয়েন্ট → গোল ব্যবধান → গোল করেছে → কার্ড পেনাল্টি কম → জয় → নাম। কার্ড পেনাল্টি = হলুদ × ${db.settings.yellowPenalty} + লাল × ${db.settings.redPenalty}। একই ম্যাচে ড্র হলে দুই দলই ${db.settings.draw} পয়েন্ট পায়।</p>`}
+function renderTable(){let s=document.getElementById('tableSeason').value||db.activeSeason;document.getElementById('standings').innerHTML=s?tableHTML(stats(s)):'<div class="empty">সিজন তৈরি করুন।</div>'}
+function renderLeaders(){let s=document.getElementById('leaderSeason').value||db.activeSeason,ms=db.matches.filter(m=>m.seasonId===s&&m.status==='Played'),st=db.players.map(p=>({p,...{g:0,a:0,y:0,r:0}}));ms.forEach(m=>{m.goals?.forEach(g=>{let x=st.find(z=>z.id===g.playerId);if(x)x.g++;let a=st.find(z=>z.id===g.assistId);if(a)a.a++});m.cards?.forEach(c=>{let x=st.find(z=>z.id===c.playerId);if(x)c.type==='Y'?x.y++:x.r++})});let section=(title,key)=>`<div class="panel" style="margin-bottom:12px"><h3>${title}</h3>${[...st].sort((a,b)=>b[key]-a[key]).slice(0,10).map((x,i)=>`<div class="sectionhead" style="margin:8px 0"><span>${i+1}. ${esc(x.name)} <small class="muted">(${esc(teamName(x.teamId))})</small></span><b>${x[key]}</b></div>`).join('')||'<div class="muted">ডেটা নেই</div>'}</div>`;document.getElementById('leaderStats').innerHTML=s?`<div class="grid">${section('সর্বোচ্চ গোলদাতা','g')}${section('সর্বোচ্চ অ্যাসিস্ট','a')}${section('হলুদ কার্ড','y')}${section('লাল কার্ড','r')}</div>`:'<div class="empty">সিজন তৈরি করুন।</div>'}
+function renderMatches(){const rows=[...db.matches].sort((a,b)=>(b.date||'').localeCompare(a.date||''));document.getElementById('matchList').innerHTML=rows.length?rows.map(m=>`<div class="card" style="margin-bottom:10px"><div class="sectionhead" style="margin:0"><div><span class="muted small">${esc(db.seasons.find(s=>s.id===m.seasonId)?.name||'')} • ${esc(m.date||'')}</span><h3 style="margin:6px 0">${esc(teamName(m.home))} <b>${m.status==='Played'?`${m.hg} - ${m.ag}`:'vs'}</b> ${esc(teamName(m.away))}</h3><div class="muted small">${m.ph!==null&&m.ph!==undefined?`ট্রাইব্রেকার: ${m.ph} - ${m.pa}`:''} ${esc(m.note||'')}</div></div><div class="actions">${m.status==='Played'?`<button class="secondary" onclick="matchForm(db.matches.find(x=>x.id==='${m.id}'))">Edit Result</button>`:`<button onclick="matchForm(db.matches.find(x=>x.id==='${m.id}'),true)">Add Result</button>`}<button class="danger" onclick="del('matches','${m.id}')">Delete</button></div></div>${m.status==='Played'?`<div class="tabsnote">Goals: ${(m.goals||[]).map(g=>esc(playerName(g.playerId))).join(', ')||'—'} • Cards: ${(m.cards||[]).map(c=>esc(playerName(c.playerId))+' '+(c.type==='Y'?'🟨':'🟥')).join(', ')||'—'}</div>`:''}</div>`).join(''):'<div class="empty">Schedule a match in the Season section first.</div>'}
+function renderDashboard(){let s=document.getElementById('dashSeason').value||db.activeSeason;let ms=db.matches.filter(m=>m.seasonId===s&&m.status==='Played');document.getElementById('metrics').innerHTML=[['দল',db.teams.length],['খেলোয়াড়',db.players.length],['সিজন',db.seasons.length],['সম্পন্ন ম্যাচ',ms.length],['মোট গোল',ms.reduce((a,m)=>a+m.hg+m.ag,0)],['কার্ড',ms.reduce((a,m)=>a+(m.cards||[]).length,0)]].map(([a,b])=>`<div class="card"><div class="muted">${a}</div><div class="metric">${b}</div></div>`).join('');document.getElementById('dashTable').innerHTML=s?tableHTML(stats(s)):'<div class="empty">প্রথমে দল ও সিজন তৈরি করুন।</div>';document.getElementById('recentMatches').innerHTML=ms.length?[...ms].slice(-5).reverse().map(m=>`<div class="card" style="margin:6px 0">${esc(teamName(m.home))} <b>${m.hg} - ${m.ag}</b> ${esc(teamName(m.away))} <span class="muted small">• ${m.date}</span></div>`).join(''):'<div class="muted">ম্যাচের ফলাফল যোগ হলে এখানে আসবে।</div>'}
+function fillSeasonSelects(){['dashSeason','tableSeason','leaderSeason','awardSeason','fixtureSeasonFilter'].forEach(id=>{let el=document.getElementById(id),v=el.value||db.activeSeason;el.innerHTML=db.seasons.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');if(db.seasons.some(s=>s.id===v))el.value=v;else if(db.activeSeason)el.value=db.activeSeason})}
+function renderSettings(){document.getElementById('settingName').value=db.settings.name;document.getElementById('winPts').value=db.settings.win;document.getElementById('drawPts').value=db.settings.draw;document.getElementById('lossPts').value=db.settings.loss;document.getElementById('yellowPenalty').value=db.settings.yellowPenalty;document.getElementById('redPenalty').value=db.settings.redPenalty;document.getElementById('appTitle').textContent=db.settings.name}
+function saveSettings(){db.settings={name:document.getElementById('settingName').value||'Football Manager',win:+document.getElementById('winPts').value,draw:+document.getElementById('drawPts').value,loss:+document.getElementById('lossPts').value,yellowPenalty:+document.getElementById('yellowPenalty').value,redPenalty:+document.getElementById('redPenalty').value};save();alert('সেটিংস সেভ হয়েছে')}
+
+function renderFixtures(){
+ const filter=document.getElementById('fixtureSeasonFilter');let selected=filter?.value||db.activeSeason||db.seasons[0]?.id||'';
+ if(filter){filter.innerHTML=db.seasons.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');if(db.seasons.some(s=>s.id===selected))filter.value=selected;else{selected=db.activeSeason||db.seasons[0]?.id||'';filter.value=selected}}
+ const season=db.seasons.find(s=>s.id===selected),squads=season?.squads||[];
+ const logo=q=>q?.logo?`<img src="${esc(q.logo)}" alt="${esc(q.name)}">`:'⚽';
+ const upcoming=db.matches.filter(m=>m.seasonId===selected&&m.status!=='Played').sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ const teamCards=squads.length?`<div class="grid fixture-team-grid">${squads.map(q=>`<div class="card"><div class="squad-mini"><div class="squad-brand">${logo(q)}</div><div><div class="muted small">Season Team</div><h3 style="margin:5px 0">${esc(q.name)}</h3></div></div></div>`).join('')}</div>`:'<div class="empty">এই Season-এ এখনো কোনো Team তৈরি করা হয়নি। Season থেকে “স্কোয়াড ভাগ” করে টিম ও লোগো যোগ করুন।</div>';
+ const matchCards=upcoming.length?`<h3 style="margin-top:18px">Scheduled Matches</h3>${upcoming.map(m=>{let h=squads.find(q=>q.id===m.home),a=squads.find(q=>q.id===m.away);return `<div class="card" style="margin:8px 0"><div class="sectionhead" style="margin:0"><div><span class="pill">Scheduled</span><div class="fixture-match-line"><span class="squad-brand">${logo(h)}</span><b>${esc(h?.name||teamName(m.home))}</b><span class="muted">vs</span><span class="squad-brand">${logo(a)}</span><b>${esc(a?.name||teamName(m.away))}</b></div><div class="muted small">${esc(m.date||'Date not set')}${m.note?' • '+esc(m.note):''}</div></div><div class="actions"><button class="secondary" onclick="fixtureForm(db.matches.find(x=>x.id==='${m.id}'))">Edit</button><button onclick="matchForm(db.matches.find(x=>x.id==='${m.id}'),true)">Add Result</button><button class="danger" onclick="del('matches','${m.id}')">Delete</button></div></div></div>`}).join('')}`:'<div class="empty">এই Season-এ এখনো কোনো Schedule Match যোগ করা হয়নি।</div>';
+ document.getElementById('fixtureList').innerHTML=`${teamCards}${matchCards}`;
+}
+function editTournamentTeams(){
+ const t=db.tournamentTeams||{A:'টিম A',B:'টিম B',C:'টিম C'};
+ const logoField=k=>`<div class="photo-upload-row"><div id="tournamentLogoPreview${k}" class="squad-brand" style="width:72px;height:72px">${t[k+'Logo']?`<img src="${esc(t[k+'Logo'])}">`:'⚽'}</div><div class="field" style="flex:1"><label>টিম ${k} লোগো</label><input name="logo${k}" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewTournamentLogo(this,'${k}')"></div></div>`;
+ modal('টিমের নাম ও লোগো পরিবর্তন',`<form id="f" onsubmit="saveTournamentTeams(event)"><div class="formgrid">${field('টিম A-এর নাম','A',t.A)}${field('টিম B-এর নাম','B',t.B)}${field('টিম C-এর নাম','C',t.C)}</div>${logoField('A')}${logoField('B')}${logoField('C')}<p class="tabsnote">লোগো আপলোড করলে নির্ধারিত ফিক্সচারে সংশ্লিষ্ট দলের নামের পাশে দেখা যাবে।</p><div class="formactions"><button>নাম ও লোগো সেভ করুন</button></div></form>`);
+}
+async function previewTournamentLogo(input,k){const file=input.files?.[0];if(!file)return;try{const data=await compressImageFile(file,128,.32);const box=document.getElementById('tournamentLogoPreview'+k);if(box)box.innerHTML=`<img src="${data}" style="width:100%;height:100%;object-fit:contain;padding:3px">`;input.dataset.compressedLogo=data;}catch(err){input.value='';delete input.dataset.compressedLogo;alert('লোগো খোলা যায়নি। JPG, PNG বা WEBP ব্যবহার করুন।')}}
+async function saveTournamentTeams(e){e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));const previous=db.tournamentTeams||{};const t={...previous};try{for(const k of ['A','B','C']){t[k]=String(d[k]||'').trim()||'টিম '+k;const input=f.elements.namedItem('logo'+k);const file=input?.files?.[0];if(file)t[k+'Logo']=input.dataset.compressedLogo||await compressImageFile(file,128,.32)}db.tournamentTeams=t;if(save()){closeModal();}else{db.tournamentTeams=previous;alert('সেভ হয়নি। ব্রাউজারের স্টোরেজ পূর্ণ থাকতে পারে। আরও ছোট লোগো দিয়ে চেষ্টা করুন বা Backup নিয়ে অপ্রয়োজনীয় ছবি সরান।')}}catch(err){db.tournamentTeams=previous;alert('লোগো সেভ হয়নি: '+(err?.message||err))}}
+function editTournamentFixture(key){
+ const m=db.tournamentFixtures.find(x=>x.id===key);if(!m)return;
+ const choices=['A','B','C'];
+ const opts=(name,val)=>`<div class="field"><label>${name}</label><select name="${name==='হোম দল'?'home':'away'}">${choices.map(k=>`<option value="${k}" ${val===k?'selected':''}>${esc(db.tournamentTeams[k])}</option>`).join('')}${!choices.includes(val)?`<option value="${esc(val)}" selected>${esc(val)}</option>`:''}</select></div>`;
+ modal('ফিক্সচার এডিট',`<form id="f" onsubmit="saveTournamentFixture(event,'${m.id}')"><div class="formgrid">${field('তারিখ','date',m.date,'date')}${field('পর্ব','phase',m.phase)}${opts('হোম দল',m.home)}${opts('অ্যাওয়ে দল',m.away)}${field('নোট','note',m.note||'')}</div><div class="formactions"><button>ফিক্সচার সেভ</button></div></form>`);
+}
+function saveTournamentFixture(e,key){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(d.home===d.away)return alert('একই দল দুই পাশে দেওয়া যাবে না');Object.assign(db.tournamentFixtures.find(x=>x.id===key),d);closeModal();save()}
+
+function renderAwards(){
+ const s=document.getElementById('awardSeason')?.value||db.activeSeason;
+ const box=document.getElementById('awardContent'); if(!box)return;
+ if(!s){box.innerHTML='<div class="empty">সিজন তৈরি করুন।</div>';return}
+ let ms=db.matches.filter(m=>m.seasonId===s&&m.status==='Played');
+ let ps=db.players.map(p=>{let x={...p,g:0,a:0,y:0,r:0,apps:0};ms.forEach(m=>{if(m.home===p.teamId||m.away===p.teamId)x.apps++;(m.goals||[]).forEach(g=>{if(g.playerId===p.id)x.g++;if(g.assistId===p.id)x.a++});(m.cards||[]).forEach(c=>{if(c.playerId===p.id)c.type==='Y'?x.y++:x.r++})});return x});
+ const top=k=>[...ps].sort((a,b)=>b[k]-a[k])[0];
+ let scorer=top('g'),assist=top('a'),fair=[...ps].sort((a,b)=>(a.y+a.r*3)-(b.y+b.r*3))[0];
+ let standings=stats(s),champ=standings[0],runner=standings[1];
+ const award=(name,p,metric)=>`<div class="card"><div class="muted">${name}</div><h3>${p&&p[kval(metric)]>0?esc(p.name):'এখনো নির্ধারিত নয়'}</h3><div class="green">${p?metric(p):'—'}</div></div>`;
+ box.innerHTML=`<div class="grid">
+ <div class="card"><div class="muted">🏆 চ্যাম্পিয়ন</div><h2>${champ?esc(champ.name):'—'}</h2><div class="green">${champ?champ.pts+' পয়েন্ট':''}</div></div>
+ <div class="card"><div class="muted">🥈 রানার্সআপ</div><h2>${runner?esc(runner.name):'—'}</h2><div>${runner?runner.pts+' পয়েন্ট':''}</div></div>
+ <div class="card"><div class="muted">🥇 গোল্ডেন বুট</div><h3>${scorer&&scorer.g?esc(scorer.name):'এখনো নেই'}</h3><div class="green">${scorer?scorer.g:0} গোল</div></div>
+ <div class="card"><div class="muted">🎯 সর্বোচ্চ অ্যাসিস্ট</div><h3>${assist&&assist.a?esc(assist.name):'এখনো নেই'}</h3><div class="green">${assist?assist.a:0} অ্যাসিস্ট</div></div>
+ <div class="card"><div class="muted">🤝 Fair Play (কম কার্ড)</div><h3>${fair&&fair.apps?esc(fair.name):'—'}</h3><div>${fair?fair.y+' হলুদ • '+fair.r+' লাল':''}</div></div>
+ </div><div class="panel" style="margin-top:14px"><h3>সিজন রেকর্ড</h3><p>মোট ম্যাচ: <b>${ms.length}</b> • মোট গোল: <b>${ms.reduce((n,m)=>n+m.hg+m.ag,0)}</b> • গড় গোল/ম্যাচ: <b>${ms.length?(ms.reduce((n,m)=>n+m.hg+m.ag,0)/ms.length).toFixed(2):'0.00'}</b></p><p class="tabsnote">অ্যাওয়ার্ডগুলো ম্যাচ ইভেন্ট ও পয়েন্ট টেবিল থেকে স্বয়ংক্রিয়ভাবে হিসাব হয়। গোলরক্ষক পুরস্কারের জন্য ভবিষ্যতে সেভ/ক্লিনশিট ইভেন্ট যোগ করা যেতে পারে।</p></div>`;
+}
+function kval(x){return x}
+function lineupForm(){
+ if(!db.teams.length||!db.seasons.length)return alert('আগে দল ও সিজন তৈরি করুন');
+ modal('লাইনআপ তৈরি',`<form id="f" onsubmit="saveLineup(event)"><div class="formgrid">${selectField('সিজন','seasonId',db.seasons,db.activeSeason||'')}${selectField('দল','teamId',db.teams,'')}${field('ফরমেশন','formation','4-3-3')}${field('অধিনায়ক','captain','')}${field('গোলরক্ষক','keeper','')}</div><div class="field" style="margin-top:12px"><label>একাদশ (খেলোয়াড় নির্বাচন করতে Ctrl/একাধিক নির্বাচন ব্যবহার করুন)</label><select name="xi" multiple size="8">${db.players.map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(teamName(p.teamId))}</option>`).join('')}</select></div><div class="field" style="margin-top:12px"><label>বদলি খেলোয়াড় (ঐচ্ছিক)</label><select name="subs" multiple size="5">${db.players.map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(teamName(p.teamId))}</option>`).join('')}</select></div><div class="formactions"><button>লাইনআপ সেভ</button></div></form>`);
+}
+function saveLineup(e){e.preventDefault();let f=e.target,d=Object.fromEntries(new FormData(f));let xi=[...f.elements.xi.selectedOptions].map(o=>o.value),subs=[...f.elements.subs.selectedOptions].map(o=>o.value);if(xi.length>11)return alert('একাদশে সর্বোচ্চ ১১ জন রাখা যাবে');let item={id:id(),seasonId:d.seasonId,teamId:d.teamId,formation:d.formation,captain:d.captain,keeper:d.keeper,xi,subs};db.lineups=db.lineups||[];db.lineups.push(item);closeModal();save()}
+function renderLineups(){let box=document.getElementById('lineupList');if(!box)return;let ls=db.lineups||[];box.innerHTML=ls.length?ls.map(l=>`<div class="card" style="margin:8px 0"><div class="sectionhead" style="margin:0"><div><h3>${esc(teamName(l.teamId))} • ${esc(l.formation)}</h3><div class="muted small">${esc(db.seasons.find(s=>s.id===l.seasonId)?.name||'')} • অধিনায়ক: ${esc(l.captain||'—')}</div></div><button class="danger" onclick="db.lineups=db.lineups.filter(x=>x.id!=='${l.id}');save()">ডিলিট</button></div><p><b>একাদশ:</b> ${l.xi.map(playerName).map(esc).join(', ')||'—'}</p><p><b>বদলি:</b> ${l.subs.map(playerName).map(esc).join(', ')||'—'}</p></div>`).join(''):'<div class="empty">এখনো কোনো লাইনআপ নেই।</div>'}
+function renderAdmin(){
+ let box=document.getElementById('adminContent');if(!box)return;
+ let unlocked=sessionStorage.getItem('fm_admin')==='yes';
+ if(!unlocked){box.innerHTML=`<div class="panel" style="max-width:460px"><h3>Admin Sign In</h3><p class="tabsnote">Supabase Auth দিয়ে Admin email ও password ব্যবহার করুন। Dashboard থেকে Admin user তৈরি করতে হবে; public sign-up বন্ধ রাখুন।</p><div class="field"><label>Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></div><div class="field"><label>Password</label><input id="adminEntry" type="password" autocomplete="current-password"></div><div class="formactions"><button onclick="adminLogin()">Sign in</button></div></div>`;return}
+ box.innerHTML=`<div class="grid"><div class="card"><div class="muted">ডেটা সারাংশ</div><h2>${db.teams.length} দল • ${db.players.length} খেলোয়াড়</h2><p>${db.seasons.length} সিজন • ${db.matches.length} ম্যাচ</p></div><div class="card"><div class="muted">Admin session</div><h3 class="green">Authenticated</h3><button class="secondary" onclick="adminLogout()">Sign out</button></div></div><div class="panel" style="margin-top:12px"><h3>দ্রুত ব্যবস্থাপনা</h3><p class="tabsnote">অনলাইন পরিবর্তন Supabase-এ সেভ হবে। Admin access RLS policy দিয়ে নিয়ন্ত্রিত।</p><div class="actions"><button onclick="teamForm()">দল যোগ</button><button onclick="playerForm()">খেলোয়াড় যোগ</button><button onclick="seasonForm()">সিজন যোগ</button><button onclick="fixtureForm()">Schedule Match</button><button class="secondary" onclick="exportData()">Backup ডাউনলোড</button></div></div>`;
+}
+async function adminLogin(){
+ const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminEntry').value;
+ if(!email||!password)return alert('Admin email ও password দিন');
+ const {data,error}=await sb.auth.signInWithPassword({email,password});
+ if(error)return alert('Sign in failed: '+error.message);
+ cloudSession=data.session;sessionStorage.setItem('fm_admin','yes');
+ try{const exists=await loadCloudState(false);if(!exists)await cloudSave();setCloudStatus('Admin signed in · Cloud synced','success');}
+ catch(err){alert('Cloud sync failed: '+err.message);setCloudStatus('Cloud sync failed: '+err.message,'error');}
+ renderAll();renderAdmin();
+}
+async function adminLogout(){await sb.auth.signOut();cloudSession=null;sessionStorage.removeItem('fm_admin');renderAdmin();setCloudStatus('Signed out · Public view','info')}
+
+
+function squadForm(seasonId){
+ let s=db.seasons.find(x=>x.id===seasonId);if(!s)return;
+ s.squads=s.squads||[];
+ modal('সিজন টিম / Season Teams',`<form id="f" onsubmit="saveSquad(event,'${seasonId}')">
+ <div class="formgrid">${field('টিমের নাম / Team name','name','')}</div>
+ <div class="photo-upload-row"><div id="squadLogoPreview" class="photo-placeholder">🛡️</div><div class="field" style="flex:1"><label>টিম লোগো / Team logo</label><input name="logoFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewSquadLogo(this)"><div class="tabsnote">এই সিজনের এই টিমের জন্য আলাদা লোগো আপলোড করুন / Upload a separate logo for this season team.</div></div></div>
+ <div class="field" style="margin-top:12px"><label>খেলোয়াড় / Players (select multiple)</label><select name="players" multiple size="10">${db.players.map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(p.category||'')}</option>`).join('')}</select></div>
+ <p class="tabsnote">একজন খেলোয়াড়কে একই সিজনে একাধিক স্কোয়াডে না রাখাই নিয়ম / Avoid assigning a player to multiple squads in one season.</p>
+ <div class="formactions"><button>স্কোয়াড সেভ / Save team</button></div></form>
+ <div style="margin-top:16px">${(s.squads||[]).map(q=>`<div class="card squad-mini"><div class="squad-brand">${q.logo?`<img src="${esc(q.logo)}" alt="">`:'🛡️'}</div><div style="flex:1"><b>${esc(q.name)}</b><div class="muted small">${(q.playerIds||[]).length} players</div></div><button class="secondary" onclick="editSquad('${seasonId}','${q.id}')">Edit</button></div>`).join('')}</div>`);
+}
+
+async function previewSquadLogo(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ try{
+  const data=await compressImageFile(file,180,.5);
+  const box=document.getElementById('squadLogoPreview');
+  if(box)box.innerHTML=`<img src="${data}" style="width:86px;height:86px;border-radius:18px;object-fit:contain">`;
+  input.dataset.compressedLogo=data;
+ }catch(err){input.value='';delete input.dataset.compressedLogo;alert('লোগো খোলা যায়নি / Could not open logo. Use JPG or PNG.')}
+}
+async function saveSquad(e,seasonId,key){
+ e.preventDefault();let f=e.target,d=Object.fromEntries(new FormData(f)),players=[...f.elements.players.selectedOptions].map(o=>o.value);
+ if(!d.name.trim())return alert('টিমের নাম দিন / Enter team name');
+ const s=db.seasons.find(x=>x.id===seasonId);s.squads=s.squads||[];
+ let q=key?s.squads.find(x=>x.id===key):null;
+ let duplicate=players.find(pid=>s.squads.some(other=>other.id!==(q?.id||'')&&(other.playerIds||[]).includes(pid)));
+ if(duplicate)return alert('এই খেলোয়াড় ইতিমধ্যে এই সিজনের অন্য স্কোয়াডে আছে: '+playerName(duplicate));
+ try{
+  // The compressedLogo value belongs to the INPUT element's dataset,
+  // not the browser File object. Reading it from File caused the upload error.
+  const logoInput=f.elements.namedItem('logoFile');
+  const file=logoInput?.files?.[0];
+  if(file)d.logo=logoInput?.dataset?.compressedLogo||await compressImageFile(file,180,.5);
+  if(!q){q={id:id(),name:d.name,playerIds:[]};s.squads.push(q)}
+  q.name=d.name;q.playerIds=players;if(d.logo)q.logo=d.logo;
+  if(save()){if(cloudSession&&sessionStorage.getItem('fm_admin')==='yes'){await cloudSaveChain;const status=document.getElementById('cloudStatus');if(status?.dataset.kind==='error'){alert('টিম সেভ হয়েছে, কিন্তু লোগো ক্লাউডে সিঙ্ক হয়নি। Cloud status-এ দেখানো ত্রুটিটি ঠিক করে আবার সেভ করুন।');return}}closeModal()}
+ }catch(err){alert('লোগো সেভ হয়নি / Logo upload failed: '+err.message)}
+}
+function editSquad(seasonId,squadId){
+ let s=db.seasons.find(x=>x.id===seasonId),q=s?.squads?.find(x=>x.id===squadId);if(!q)return;
+ modal('টিম এডিট / Edit Team',`<form id="f" onsubmit="saveSquad(event,'${seasonId}','${squadId}')">
+ <div class="formgrid">${field('টিমের নাম / Team name','name',q.name)}</div>
+ <div class="photo-upload-row"><div id="squadLogoPreview">${q.logo?`<img src="${esc(q.logo)}" style="width:86px;height:86px;border-radius:18px;object-fit:contain">`:'<div class="photo-placeholder">🛡️</div>'}</div><div class="field" style="flex:1"><label>লোগো পরিবর্তন / Change logo</label><input name="logoFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewSquadLogo(this)"></div></div>
+ <div class="field" style="margin-top:12px"><label>খেলোয়াড় / Players</label><select name="players" multiple size="10">${db.players.map(p=>`<option value="${p.id}" ${(q.playerIds||[]).includes(p.id)?'selected':''}>${esc(p.name)} — ${esc(p.category||'')}</option>`).join('')}</select></div>
+ <div class="formactions"><button>পরিবর্তন সেভ / Save changes</button></div></form>`);
+}
+function committeeForm(c){
+ c=c||{};
+ modal(c.id?'কমিটি সদস্য এডিট':'কমিটি সদস্য যোগ',`<form id="f" onsubmit="saveCommittee(event,'${c.id||''}')"><div class="formgrid">
+ ${field('সদস্যের নাম','name',c.name||'')}
+ ${field('দায়িত্ব / পদবি','role',c.role||'')}
+ ${field('যোগদানের তারিখ','start',c.start||'','date')}
+ ${field('দায়িত্ব শেষের তারিখ','end',c.end||'','date')}
+ ${field('ফোন (ঐচ্ছিক)','phone',c.phone||'')}
+ <div class="field"><label>সদস্যের ছবি (ঐচ্ছিক)</label><input name="photoFile" type="file" accept="image/*"><div class="tabsnote">ছবি নির্বাচন করলে সদস্যের প্রোফাইলে দেখা যাবে।</div></div>
+ </div>${c.photo?`<div style="margin-top:10px"><img src="${esc(c.photo)}" style="width:82px;height:82px;border-radius:50%;object-fit:cover;border:2px solid var(--green)"></div>`:''}<div class="formactions"><button>সেভ</button></div></form>`);
+}
+function saveCommittee(e,key){
+ e.preventDefault();let f=e.target,d=Object.fromEntries(new FormData(f));delete d.photoFile;
+ if(!d.name.trim()||!d.role.trim())return alert('সদস্যের নাম ও দায়িত্ব দিন');
+ const commit=photo=>{if(key){const old=db.committee.find(x=>x.id===key);Object.assign(old,d);if(photo)old.photo=photo;}else db.committee.push({id:id(),...d,...(photo?{photo}:{})});closeModal();save();};
+ const file=f.elements.photoFile?.files?.[0];
+ if(file){
+  if(!file.type.startsWith('image/'))return alert('শুধু ছবির ফাইল নির্বাচন করুন');
+  const reader=new FileReader();
+  reader.onload=()=>{const img=new Image();img.onload=()=>{const max=600,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);commit(canvas.toDataURL('image/jpeg',0.82));};img.onerror=()=>alert('ছবিটি পড়া যায়নি');img.src=reader.result;};
+  reader.readAsDataURL(file);
+ } else commit('');
+}
+function renderCommittee(){
+ let box=document.getElementById('committeeList');if(!box)return;
+ let today=new Date().toISOString().slice(0,10);
+ let items=[...(db.committee||[])].sort((a,b)=>(a.end||'9999').localeCompare(b.end||'9999'));
+ box.innerHTML=items.length?`<div class="grid">${items.map(c=>{
+ let expired=!!c.end&&c.end<today;
+ return `<div class="card"><div class="row" style="display:flex;align-items:center;gap:12px"><img src="${esc(c.photo||'')}" onerror="this.style.display='none'" style="width:68px;height:68px;border-radius:50%;object-fit:cover;background:#254355;border:1px solid var(--line)"><div><span class="pill">${expired?'মেয়াদ শেষ':'দায়িত্বে আছেন'}</span><h3 style="margin:8px 0 3px">${esc(c.name)}</h3><div class="green">${esc(c.role)}</div></div></div><p class="muted small">দায়িত্বকাল: ${esc(c.start||'তারিখ নেই')} — ${esc(c.end||'নির্ধারিত নয়')}</p>${c.phone?`<p class="muted small">ফোন: ${esc(c.phone)}</p>`:''}<div class="actions"><button class="secondary" onclick="committeeForm(db.committee.find(x=>x.id==='${c.id}'))">এডিট / মেয়াদ বাড়ান</button><button class="danger" onclick="del('committee','${c.id}')">ডিলিট</button></div></div>`}).join('')}</div>`:'<div class="empty">এখনো কমিটির সদস্য যোগ করা হয়নি।</div>';
+}
+function renderAll(){fillSeasonSelects();renderDashboard();renderTeams();renderPlayers();renderSeasons();renderMatches();renderTable();renderLeaders();renderSettings();renderFixtures();renderAwards();renderAdmin();renderCommittee();applyLanguage()}
+
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='football-manager-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.teams||!x.players||!x.matches)throw 0;db=x;save();alert('ডেটা রিস্টোর হয়েছে')}catch(_){alert('ভুল বা অসমর্থিত ব্যাকআপ ফাইল')}};r.readAsText(f);e.target.value=''}
+function resetDemo(){if(!confirm('সব ডেটা মুছে নতুন করে শুরু করবেন? আগে Backup নিয়ে নিন।'))return;db=fresh();save()}
+if(!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(db));
+// Cloud connection status is displayed in the bottom footer.
+cloudBootstrap();
+</script></body></html>
